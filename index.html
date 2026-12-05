@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#100c18">
+
+    <title>KOREMEN — Define tu esencia</title>
+
+    <link rel="stylesheet" href="style.css?v=6.3">
+
+    <link rel="icon"
+          href="assets/icon.svg"
+          type="image/svg+xml">
+
+    <script defer src="script.js?v=6.3"></script>
+
+</head>
+
+<body>
+
+    <!-- PANTALLA DE CARGA -->
+
+    <div id="intro">
+
+        <img
+            class="intro-symbol"
+            src="assets/icon.svg"
+            alt="Símbolo KM"
+        >
+
+        <img
+            src="assets/logo.png"
+            alt="KOREMEN"
+        >
+
+        <p>
+            DEFINE TU ESENCIA. DOMINA TU RUTINA.
+        </p>
+
+        <div class="loader"></div>
+
+        <button id="skip">
+            Saltar introducción
+        </button>
+
+    </div>
+
+
+    <!-- BARRA DE PROGRESO -->
+
+    <div id="progress"></div>
+
+
+    <!-- NAVEGACIÓN -->
+
+    <header>
+
+        <a href="#home" class="brand">
+
+            <img
+                src="assets/logo.png"
+                alt="KOREMEN"
+            >
+
+        </a>
+
+        <nav>
+
+            <a href="#home">Inicio</a>
+
+            <a href="#shop">Colección</a>
+
+            <a href="#ritual">El ritual</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <button
+                id="favOpen"
+                aria-label="Favoritos">
+
+                ♡ <span id="favCount">0</span>
+
+            </button>
+
+            <button id="cartOpen">
+
+                Bolsa <span id="count">0</span> ↗
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- PORTADA PRINCIPAL -->
+
+        <section id="home" class="hero">
+
+            <div class="hero-glow"></div>
+
+            <!-- PARTÍCULAS ANIMADAS -->
+
+            <div
+                class="particles"
+                id="particles"
+                aria-hidden="true">
+            </div>
+
+            <button
+                id="motionToggle"
+                type="button"
+                aria-pressed="false">
+
+                Ⅱ Pausar movimiento
+
+            </button>
+
+            <div id="heroWord" class="hero-word">
+
+                TEXTURE
+
+            </div>
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">
+
+                    [ KM ] / THE WEEKLY EDIT
+
+                </span>
+
+                <div class="feature-tabs" id="featureTabs">
+
+                    <button
+                        data-feature="0"
+                        class="active">
+
+                        Destacados
+
+                    </button>
+
+                    <button data-feature="1">
+
+                        Más vendidos*
+
+                    </button>
+
+                    <button data-feature="2">
+
+                        Promos*
+
+                    </button>
+
+                </div>
+
+                <h1 id="heroName">
+
+                    Texture Powder.
+
+                </h1>
+
+                <p id="heroDesc"></p>
+
+                <div id="heroPrice" class="price"></div>
+
+                <div class="hero-actions">
+
+                    <button
+                        class="primary"
+                        id="heroExplore">
+
+                        Explorar producto ↗
+
+                    </button>
+
+                    <button
+                        id="heroAdd"
+                        class="secondary">
+
+                        Añadir +
+
+                    </button>
+
+                </div>
+
+                <small>
+
+                    *Selecciones y promociones ilustrativas
+                    · sin ventas verificadas
+
+                </small>
+
+            </div>
+
+
+            <!-- PRODUCTO TRIDIMENSIONAL -->
+
+            <div class="hero-art" id="heroArt">
+
+                <div
+                    id="heroFallback"
+                    class="fallback">
+                </div>
+
+                <canvas
+                    id="heroCanvas"
+                    aria-label="Modelo tridimensional del producto">
+                </canvas>
+
+                <span class="visual-hint">
+
+                    ARRASTRA PARA CAMBIAR DE PRODUCTO
+
+                </span>
+
+            </div>
+
+            <div class="hero-side">
+
+                <span>01 / COLLECTION</span>
+
+                <strong id="heroSize"></strong>
+
+                <p id="heroCat"></p>
+
+            </div>
+
+
+            <!-- CONTROLES DEL CARRUSEL -->
+
+            <div class="hero-controls">
+
+                <button
+                    id="prev"
+                    aria-label="Anterior">
+
+                    ←
+
+                </button>
+
+                <div id="dots"></div>
+
+                <button
+                    id="next"
+                    aria-label="Siguiente">
+
+                    →
+
+                </button>
+
+                <span id="slide"></span>
+
+            </div>
+
+        </section>
+
+
+        <!-- FRANJA ANIMADA -->
+
+        <div class="marquee">
+
+            <div>
+
+                OWN YOUR ROUTINE ✳
+                HAIR STYLING ✳
+                HAIR CARE ✳
+                SKIN CARE ✳
+                BODY CARE ✳
+
+                OWN YOUR ROUTINE ✳
+                HAIR STYLING ✳
+                HAIR CARE ✳
+                SKIN CARE ✳
+                BODY CARE ✳
+
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORÍAS -->
+
+        <section class="section categories">
+
+            <span class="eyebrow">
+
+                01 / THE ROUTINE
+
+            </span>
+
+            <h2>
+
+                Cuatro mundos.
+
+                <br>
+
+                <em>Una identidad.</em>
+
+            </h2>
+
+            <div
+                id="categoryGrid"
+                class="category-grid">
+            </div>
+
+        </section>
+
+
+        <!-- CATÁLOGO -->
+
+        <section id="shop" class="section shop">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+
+                        02 / THE COLLECTION
+
+                    </span>
+
+                    <h2>
+
+                        Tu próximo <em>esencial.</em>
+
+                    </h2>
+
+                </div>
+
+                <p>
+
+                    Cabello, rostro y cuerpo.
+                    Encuentra tu siguiente esencial.
+
+                </p>
+
+            </div>
+
+            <div class="toolbar">
+
+                <div id="filters"></div>
+
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="Buscar producto…"
+                    aria-label="Buscar"
+                >
+
+                <select
+                    id="sort"
+                    aria-label="Ordenar">
+
+                    <option value="default">
+                        Destacados
+                    </option>
+
+                    <option value="low">
+                        Menor precio
+                    </option>
+
+                    <option value="high">
+                        Mayor precio
+                    </option>
+
+                    <option value="name">
+                        Nombre A–Z
+                    </option>
+
+                </select>
+
+            </div>
+
+            <p id="results"></p>
+
+            <div id="catalog" class="catalog"></div>
+
+        </section>
+
+
+        <!-- FILOSOFÍA DE LA MARCA -->
+
+        <section id="ritual" class="section ritual">
+
+            <span class="eyebrow">
+
+                03 / THE KOREMEN PHILOSOPHY
+
+            </span>
+
+            <h2>
+
+                Más que cuidado.
+
+                <br>
+
+                <em>Identidad.</em>
+
+            </h2>
+
+            <p>
+
+                Tu rutina, tus reglas.
+                Construye una experiencia de cuidado
+                que vaya contigo.
+
+            </p>
+
+            <div class="ritual-grid">
+
+                <article>
+
+                    <span>01</span>
+
+                    <h3>Limpia.</h3>
+
+                    <p>Cabello y cuerpo.</p>
+
+                </article>
+
+                <article>
+
+                    <span>02</span>
+
+                    <h3>Cuida.</h3>
+
+                    <p>Rostro e hidratación.</p>
+
+                </article>
+
+                <article>
+
+                    <span>03</span>
+
+                    <h3>Define.</h3>
+
+                    <p>Tu estilo personal.</p>
+
+                </article>
+
+            </div>
+
+            <a class="primary" href="#shop">
+
+                Construye tu rutina ↗
+
+            </a>
+
+        </section>
+
+
+        <!-- PREGUNTAS FRECUENTES -->
+
+        <section class="section faq">
+
+            <span class="eyebrow">
+
+                04 / SUPPORT
+
+            </span>
+
+            <h2>Todo claro.</h2>
+
+            <details>
+
+                <summary>¿Cómo compro?</summary>
+
+                <p>
+
+                    Elige productos, completa tus datos
+                    de envío y selecciona un banco.
+                    Esta beta no recibe pagos reales.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+
+                    ¿Cómo se realizan los envíos?
+
+                </summary>
+
+                <p>
+
+                    El flujo está preparado para registrar
+                    datos de entrega por Servientrega.
+                    La tarifa y guía se confirmarán
+                    posteriormente.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+
+                    ¿Los precios son definitivos?
+
+                </summary>
+
+                <p>
+
+                    No. Son referencias de la propuesta;
+                    presentaciones, ingredientes y
+                    promociones quedan pendientes
+                    de aprobación.
+
+                </p>
+
+            </details>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <img
+            src="assets/logo.png"
+            alt="KOREMEN"
+        >
+
+        <p>
+
+            DEFINE TU ESENCIA. / ECUADOR
+
+        </p>
+
+        <small>
+
+            Beta comercial · sin cobros reales
+
+        </small>
+
+    </footer>
+
+
+    <!-- VISOR DE PRODUCTOS 3D -->
+
+    <dialog
+        id="productModal"
+        class="product-modal">
+
+        <button
+            class="close"
+            id="closeProduct"
+            aria-label="Cerrar">
+
+            ×
+
+        </button>
+
+        <div class="product-layout">
+
+            <div id="detailArt" class="detail-art">
+
+                <div
+                    id="detailWord"
+                    class="detail-word">
+                </div>
+
+                <div
+                    id="detailFallback"
+                    class="fallback">
+                </div>
+
+                <canvas id="detailCanvas"></canvas>
+
+                <span class="visual-hint">
+
+                    ARRASTRA PARA GIRAR 360°
+                    · USA LA RUEDA PARA ZOOM
+
+                </span>
+
+            </div>
+
+            <div class="product-copy">
+
+                <span
+                    id="detailCategory"
+                    class="eyebrow">
+                </span>
+
+                <h2 id="detailName"></h2>
+
+                <p id="detailDesc"></p>
+
+                <p id="detailSize"></p>
+
+                <div
+                    id="detailGallery"
+                    class="detail-gallery">
+                </div>
+
+                <strong
+                    id="detailPrice"
+                    class="price">
+                </strong>
+
+                <div class="qty">
+
+                    <button id="minus">−</button>
+
+                    <span id="quantity">1</span>
+
+                    <button id="plus">+</button>
+
+                </div>
+
+                <div class="detail-actions">
+
+                    <button
+                        class="primary"
+                        id="detailAdd">
+
+                        Añadir a bolsa ↗
+
+                    </button>
+
+                    <button
+                        class="secondary"
+                        id="detailFav"
+                        aria-label="Favorito">
+
+                        ♡
+
+                    </button>
+
+                </div>
+
+                <details open>
+
+                    <summary>Descripción</summary>
+
+                    <p id="detailUsage"></p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+
+                        Ingredientes y modo de uso
+
+                    </summary>
+
+                    <p>
+
+                        Información pendiente de la
+                        ficha oficial del producto.
+
+                    </p>
+
+                </details>
+
+                <small>
+
+                    Modelo 3D y presentación conceptuales.
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- CARRITO -->
+
+    <div id="overlay" hidden></div>
+
+    <aside id="cart" hidden>
+
+        <div class="drawer-heading">
+
+            <h2>Tu bolsa.</h2>
+
+            <button
+                id="cartClose"
+                aria-label="Cerrar">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-bottom">
+
+            <div class="subtotal">
+
+                Subtotal
+
+                <strong id="total"></strong>
+
+            </div>
+
+            <small>
+
+                Envío e impuestos por confirmar.
+
+            </small>
+
+            <button
+                class="primary"
+                id="checkout">
+
+                Continuar compra ↗
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CHECKOUT -->
+
+    <dialog
+        id="checkoutModal"
+        class="checkout-modal">
+
+        <button
+            class="close"
+            id="checkoutClose"
+            aria-label="Cerrar">
+
+            ×
+
+        </button>
+
+        <span class="eyebrow">
+
+            KOREMEN / CHECKOUT BETA
+
+        </span>
+
+        <h2>Finaliza tu pedido.</h2>
+
+        <p class="notice">
+
+            Demostración: usa datos ficticios
+            y no transfieras dinero.
+            No se transmiten datos automáticamente.
+
+        </p>
+
+        <div class="stepbar" id="stepbar"></div>
+
+
+        <!-- PASO 1: ENVÍO -->
+
+        <form id="shippingForm">
+
+            <h3>
+
+                Datos de envío · Servientrega
+
+            </h3>
+
+            <div class="fields">
+
+                <label>
+
+                    Nombre completo
+
+                    <input name="name" required>
+
+                </label>
+
+                <label>
+
+                    Cédula o identificación
+
+                    <input
+                        name="id"
+                        required
+                        inputmode="numeric"
+                    >
+
+                </label>
+
+                <label>
+
+                    Teléfono
+
+                    <input
+                        name="phone"
+                        required
+                        type="tel"
+                    >
+
+                </label>
+
+                <label>
+
+                    Correo
+
+                    <input
+                        name="email"
+                        required
+                        type="email"
+                    >
+
+                </label>
+
+                <label>
+
+                    Ciudad de origen (despacho)
+
+                    <input
+                        name="origin"
+                        value="Por confirmar"
+                        required
+                    >
+
+                </label>
+
+                <label>
+
+                    Provincia de destino
+
+                    <input name="province" required>
+
+                </label>
+
+                <label>
+
+                    Ciudad de destino
+
+                    <input name="city" required>
+
+                </label>
+
+                <label>
+
+                    Sector / parroquia
+
+                    <input name="sector" required>
+
+                </label>
+
+                <label class="wide">
+
+                    Domicilio (calle, numeración,
+                    intersección)
+
+                    <input name="address" required>
+
+                </label>
+
+                <label class="wide">
+
+                    Referencia de entrega
+
+                    <textarea
+                        name="reference"
+                        rows="2">
+                    </textarea>
+
+                </label>
+
+            </div>
+
+            <button class="primary">
+
+                Continuar al pago ↗
+
+            </button>
+
+        </form>
+
+
+        <!-- PASO 2: BANCO -->
+
+        <form id="bankForm" hidden>
+
+            <h3>Transferencia bancaria</h3>
+
+            <p>
+
+                Selecciona tu banco de origen.
+                Las cuentas de KOREMEN todavía
+                no están configuradas.
+
+            </p>
+
+            <label>
+
+                Banco
+
+                <select name="bank" required>
+
+                    <option value="">
+                        Selecciona
+                    </option>
+
+                    <option>Banco Pichincha</option>
+
+                    <option>Banco Guayaquil</option>
+
+                    <option>Banco del Pacífico</option>
+
+                    <option>Produbanco</option>
+
+                    <option>Otro</option>
+
+                </select>
+
+            </label>
+
+            <div class="bank-info" id="bankInfo"></div>
+
+            <p id="payTotal" class="price"></p>
+
+            <div class="step-actions">
+
+                <button
+                    type="button"
+                    class="secondary"
+                    data-step="1">
+
+                    Atrás
+
+                </button>
+
+                <button class="primary">
+
+                    Continuar ↗
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- PASO 3: COMPROBANTE -->
+
+        <form id="proofForm" hidden>
+
+            <h3>Comprobante de transferencia</h3>
+
+            <p>
+
+                Adjunta una imagen de prueba
+                (JPG, PNG, WebP; hasta 5 MB).
+
+            </p>
+
+            <label class="upload">
+
+                Seleccionar comprobante
+
+                <input
+                    id="proof"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    required
+                >
+
+            </label>
+
+            <img
+                id="proofPreview"
+                hidden
+                alt="Vista previa del comprobante"
+            >
+
+            <div class="step-actions">
+
+                <button
+                    type="button"
+                    class="secondary"
+                    data-step="2">
+
+                    Atrás
+
+                </button>
+
+                <button class="primary">
+
+                    Preparar pedido demo ↗
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- PASO 4: CONFIRMACIÓN -->
+
+        <div id="confirmation" hidden>
+
+            <h3>
+
+                Pedido de demostración preparado.
+
+            </h3>
+
+            <p id="orderSummary"></p>
+
+            <p>
+
+                El comprobante no verifica un pago.
+                Los canales definitivos aún no están
+                configurados. Puedes descargar el
+                resumen y compartirlo manualmente
+                con la imagen de prueba.
+
+            </p>
+
+            <div class="share-actions">
+
+                <button
+                    id="downloadOrder"
+                    class="primary">
+
+                    Descargar resumen
+
+                </button>
+
+                <button
+                    id="shareOrder"
+                    class="secondary">
+
+                    Compartir comprobante…
+
+                </button>
+
+                <button
+                    id="downloadProof"
+                    class="secondary">
+
+                    Descargar comprobante
+
+                </button>
+
+                <button
+                    data-channel="WhatsApp"
+                    class="secondary">
+
+                    WhatsApp
+
+                </button>
+
+                <button
+                    data-channel="Instagram"
+                    class="secondary">
+
+                    Instagram
+
+                </button>
+
+                <button
+                    data-channel="Correo"
+                    class="secondary">
+
+                    Correo
+
+                </button>
+
+                <button
+                    id="finish"
+                    class="secondary">
+
+                    Volver a tienda
+
+                </button>
+
+            </div>
+
+            <small>
+
+                WhatsApp / Instagram / correo:
+                disponibles según las aplicaciones
+                del dispositivo; no hay envío automático.
+
+            </small>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- NOTIFICACIONES -->
+
+    <div id="toast" role="status"></div>
+
+    <script>
+
+        setTimeout(() => {
+
+            document.getElementById('intro')
+                ?.classList.add('done');
+
+        }, 2200);
+
+    </script>
+
+</body>
+
+</html>

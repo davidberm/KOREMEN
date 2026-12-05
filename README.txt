@@ -1,0 +1,2 @@
+KOREMEN V5 — Beta
+Abrir index.html con Live Server o publicar todos los archivos en la raíz de GitHub Pages. Three.js se carga desde CDN; si falla se muestran ilustraciones SVG animadas. Los precios, selecciones de más vendidos y promociones son ejemplos, no datos comerciales confirmados. No transferir dinero ni usar datos personales reales. No hay backend, cotizador real, cuentas bancarias ni destinatarios configurados. Compartir archivos depende del dispositivo; también pueden descargarse el resumen y el comprobante. No se verifica ningún pago.
