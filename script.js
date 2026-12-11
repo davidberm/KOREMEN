@@ -23,54 +23,23 @@ const reduced = matchMedia(
     '(prefers-reduced-motion: reduce)'
 ).matches;
 
-
 /* =========================================
-   CONTROL GLOBAL DE MOVIMIENTO
+   MOVIMIENTO AUTOMÁTICO PERMANENTE
 ========================================= */
 
-let heroMotion = true;
-const motionButton = $('motionToggle');
+const heroMotion = true;
 
-function applyHeroMotion() {
+document.documentElement.classList.add(
+    'km-motion'
+);
 
-    document.documentElement.classList.toggle(
-        'km-motion',
-        heroMotion
-    );
+document.documentElement.classList.remove(
+    'km-paused'
+);
 
-    document.documentElement.classList.toggle(
-        'km-paused',
-        !heroMotion
-    );
-
-    $('home').classList.toggle(
-        'motion-on',
-        heroMotion
-    );
-
-    motionButton.textContent = heroMotion
-
-        ? 'Ⅱ Pausar movimiento'
-
-        : '▶ Activar movimiento';
-
-    motionButton.setAttribute(
-        'aria-pressed',
-        String(!heroMotion)
-    );
-
-}
-
-motionButton.onclick = () => {
-
-    heroMotion = !heroMotion;
-
-    applyHeroMotion();
-
-};
-
-applyHeroMotion();
-
+$('home').classList.add(
+    'motion-on'
+);
 
 /* =========================================
    CATEGORÍAS

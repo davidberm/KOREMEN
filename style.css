@@ -2853,3 +2853,20 @@ html.km-motion .marquee div {
         linear infinite !important;
 
 }
+
+/* MOVIMIENTO AUTOMÁTICO KOREMEN */
+
+#motionToggle {
+    display: none !important;
+}
+
+html.km-motion .category-card img,
+html.km-motion .card-art img,
+html.km-motion .particles i,
+html.km-motion .hero-glow,
+html.km-motion .fallback img,
+html.km-motion .marquee div {
+
+    animation-play-state: running !important;
+
+}
