@@ -1,0 +1,12 @@
+{
+    "name": "koremen",
+    "main": "server/worker.js",
+    "compatibility_date": "2026-12-11",
+    "workers_dev": true,
+    "keep_vars": true,
+    "assets": {
+        "directory": "./",
+        "binding": "ASSETS",
+        "run_worker_first": ["/api/*"]
+    }
+}
