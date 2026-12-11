@@ -109,7 +109,7 @@ export default {
 
                 const products = await supabaseRequest(
                     env,
-                    "products?select=id,category_id,name,description,price,stock,image_url,model_url&active=eq.true&order=name.asc"
+                    "products?select=id,category_id,name,name_es,description,price,stock,content,model_type,label,color,sort_order,image_url,model_url&active=eq.true&order=sort_order.asc"
                 );
 
                 return json(products);
