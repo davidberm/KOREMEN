@@ -28,8 +28,7 @@ const reduced = matchMedia(
    CONTROL GLOBAL DE MOVIMIENTO
 ========================================= */
 
-let heroMotion = !reduced;
-
+let heroMotion = true;
 const motionButton = $('motionToggle');
 
 function applyHeroMotion() {

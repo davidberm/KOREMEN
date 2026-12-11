@@ -2809,3 +2809,47 @@ html.km-paused .marquee div {
     }
 
 }
+
+/* KOREMEN V6.4 - MOVIMIENTO PC Y MOBILE */
+
+html.km-motion .category-card img,
+html.km-motion .card-art img {
+
+    animation: kmCatalogFloat 3.4s
+        ease-in-out infinite !important;
+
+    animation-play-state: running !important;
+
+}
+
+html.km-motion .particles i {
+
+    animation: kmParticleTravel
+        var(--t, 5s)
+        var(--d, 0s)
+        infinite linear !important;
+
+    animation-play-state: running !important;
+
+}
+
+html.km-motion .hero-glow {
+
+    animation: kmLight 5s
+        ease-in-out infinite !important;
+
+}
+
+html.km-motion .fallback img {
+
+    animation: kmFloat 3.6s
+        ease-in-out infinite !important;
+
+}
+
+html.km-motion .marquee div {
+
+    animation: marquee 25s
+        linear infinite !important;
+
+}
