@@ -279,7 +279,12 @@ export async function handleSelections(request, env) {
             error: "Endpoint no encontrado"
         }, 404);
 
-    } catch (error) {
+        } catch (error) {
+
+        console.error(
+            "KOREMEN ERROR:",
+            error?.stack || error?.message || String(error)
+        );
 
         if (error.message === "Error de base de datos") {
             return reply({
@@ -291,6 +296,5 @@ export async function handleSelections(request, env) {
             error: "Codigo o seleccion invalida"
         }, 400);
 
-    }
-
-}
+    } 
+    } 
