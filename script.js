@@ -486,6 +486,262 @@ let favs = new Set(
 
 );
 
+/* =========================================
+   GUARDAR Y RECUPERAR SELECCIONES KOREMEN
+========================================= */
+
+const storedRecoveryCode = read('km-recovery-code', '');
+let recoveryCode = typeof storedRecoveryCode === 'string'
+    ? storedRecoveryCode.trim().toUpperCase()
+    : '';
+let selectionSyncTimer = null;
+let selectionSaveInProgress = false;
+let selectionSaveQueued = false;
+
+// Preparar carrito y favoritos
+function selectionPayload() {
+    return {
+        cart: Object.entries(bag).map(([product_id, quantity]) => ({
+            product_id: String(product_id),
+            quantity: Number(quantity)
+        })),
+        favorites: [...favs].map(String)
+    };
+}
+
+// Actualizar interfaz
+function updateSelectionUI() {
+    const box = $('selectionCodeBox');
+
+    box.hidden = !recoveryCode;
+
+    if (recoveryCode) {
+        $('selectionCodeValue').textContent = recoveryCode;
+        $('loadSelectionCode').value = recoveryCode;
+    }
+
+    $('saveSelection').textContent = recoveryCode
+        ? 'Guardar cambios'
+        : 'Guardar carrito y favoritos';
+}
+
+// Guardar en Supabase
+async function saveSelectionToCloud(showToast = true) {
+
+    clearTimeout(selectionSyncTimer);
+
+    if (selectionSaveInProgress) {
+        selectionSaveQueued = true;
+        return;
+    }
+
+    selectionSaveInProgress = true;
+
+    const button = $('saveSelection');
+    button.disabled = true;
+
+    try {
+
+        do {
+            selectionSaveQueued = false;
+
+            const payload = selectionPayload();
+
+            if (recoveryCode) {
+                payload.code = recoveryCode;
+            }
+
+            const response = await fetch('/api/selections/save', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.error || 'No se pudo guardar la selección.'
+                );
+            }
+
+            if (data.code) {
+                recoveryCode = data.code;
+                save('km-recovery-code', recoveryCode);
+            }
+
+            updateSelectionUI();
+
+            $('selectionStatus').textContent =
+                'Selección guardada correctamente.';
+
+            if (showToast) {
+                notify('Carrito y favoritos guardados.');
+            }
+
+        } while (selectionSaveQueued);
+
+    } catch (error) {
+
+        $('selectionStatus').textContent = error.message;
+
+        if (showToast) {
+            notify('No se pudo guardar la selección.');
+        }
+
+    } finally {
+
+        selectionSaveInProgress = false;
+        button.disabled = false;
+
+        updateSelectionUI();
+
+        if (selectionSaveQueued) {
+            selectionSaveQueued = false;
+            saveSelectionToCloud(false);
+        }
+    }
+}
+
+// Sincronización automática
+function queueSelectionSync() {
+
+    if (!recoveryCode) return;
+
+    clearTimeout(selectionSyncTimer);
+
+    selectionSyncTimer = setTimeout(() => {
+        saveSelectionToCloud(false);
+    }, 850);
+}
+
+// Recuperar selección
+async function restoreSelectionFromCode() {
+
+    const code = $('loadSelectionCode').value.trim().toUpperCase();
+
+    if (!code) {
+        notify('Escribe tu código de recuperación.');
+        return;
+    }
+
+    const button = $('loadSelection');
+    button.disabled = true;
+    clearTimeout(selectionSyncTimer);
+
+    try {
+
+        const response = await fetch('/api/selections/load', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ code })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.error || 'Código no válido o vencido.'
+            );
+        }
+
+        const nextBag = {};
+
+        (data.cart || []).forEach(item => {
+
+            const id = Number(item.product_id);
+            const quantity = Number(item.quantity);
+
+            if (
+                Number.isInteger(id) &&
+                products[id] &&
+                Number.isInteger(quantity) &&
+                quantity > 0
+            ) {
+                nextBag[id] = Math.min(99, quantity);
+            }
+
+        });
+
+        const nextFavs = new Set(
+            (data.favorites || [])
+                .map(Number)
+                .filter(id =>
+                    Number.isInteger(id) && products[id]
+                )
+        );
+
+        bag = nextBag;
+        favs = nextFavs;
+        recoveryCode = code.toUpperCase();
+
+        save('km-bag', bag);
+        save('km-favs', [...favs]);
+        save('km-recovery-code', recoveryCode);
+
+        renderCart();
+        renderCatalog();
+        updateDetailFav();
+        updateSelectionUI();
+
+        $('selectionStatus').textContent =
+            'Carrito y favoritos recuperados correctamente.';
+
+        notify('Tu selección ha sido recuperada.');
+
+    } catch (error) {
+
+        $('selectionStatus').textContent = error.message;
+
+        notify('No se pudo recuperar la selección.');
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+}
+
+// Botón guardar
+$('saveSelection').addEventListener('click', () => {
+    saveSelectionToCloud(true);
+});
+
+// Botón recuperar
+$('loadSelection').addEventListener('click', restoreSelectionFromCode);
+
+// Copiar código
+$('copySelectionCode').addEventListener('click', async () => {
+
+    if (!recoveryCode) return;
+
+    try {
+        await navigator.clipboard.writeText(recoveryCode);
+        notify('Código copiado.');
+    } catch {
+        $('selectionStatus').textContent =
+            'Selecciona el código y cópialo manualmente.';
+    }
+
+});
+
+// Recuperar pulsando Enter
+$('loadSelectionCode').addEventListener('keydown', event => {
+
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        restoreSelectionFromCode();
+    }
+
+});
+
+updateSelectionUI();
+
+
 
 /* NOTIFICACIONES */
 
@@ -742,7 +998,6 @@ function image(p) {
         encodeURIComponent(svg);
 
 }
-
 
 function fallback(id, p) {
 
@@ -1392,6 +1647,7 @@ function toggleFav(id) {
     }
 
     save('km-favs', [...favs]);
+    queueSelectionSync();
 
     renderCatalog();
 
@@ -1693,6 +1949,7 @@ function add(id, n = 1) {
     );
 
     renderCart();
+    queueSelectionSync();
 
     notify('Añadido a tu bolsa');
 
@@ -1738,7 +1995,6 @@ $('detailAdd').onclick = () => {
     cart(true);
 
 };
-
 
 /* =========================================
    CHECKOUT
@@ -2203,6 +2459,8 @@ $('finish').onclick = () => {
 
     renderCart();
 
+    queueSelectionSync();
+
 };
 
 
@@ -2298,12 +2556,14 @@ document.addEventListener('click', e => {
         }
 
         renderCart();
+        queueSelectionSync();
 
     } else if ('remove' in d) {
 
         delete bag[+d.remove];
 
         renderCart();
+        queueSelectionSync();
 
     } else if ('step' in d) {
 
