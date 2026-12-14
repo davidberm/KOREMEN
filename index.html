@@ -18,7 +18,7 @@
       href="assets/icon.svg"
       type="image/svg+xml">
 
-<script defer src="script.js?v=6.5"></script>
+<script defer src="script.js?v=6.6"></script>
 
 </head>
 
@@ -699,6 +699,90 @@
         </div>
 
         <div id="cartItems"></div>
+        <!-- GUARDAR Y RECUPERAR CARRITO + FAVORITOS -->
+
+<section class="selection-tools">
+
+    <span class="eyebrow">KM / YOUR SELECTION</span>
+
+    <h3>Tu selección, siempre contigo.</h3>
+
+    <p>
+        Guarda tu bolsa y tus favoritos con un código.
+        Después podrás recuperarlos desde otro dispositivo.
+    </p>
+
+    <button
+        class="secondary"
+        id="saveSelection"
+        type="button">
+
+        Guardar carrito y favoritos
+
+    </button>
+
+    <div
+        id="selectionCodeBox"
+        class="selection-code-box"
+        hidden>
+
+        <small>Tu código de recuperación</small>
+
+        <div class="selection-code-row">
+
+            <strong id="selectionCodeValue"></strong>
+
+            <button
+                class="secondary"
+                id="copySelectionCode"
+                type="button">
+
+                Copiar
+
+            </button>
+
+        </div>
+
+        <small>
+            Guárdalo en un lugar seguro.
+            Cualquier persona que tenga este código
+            podrá acceder a esta selección.
+        </small>
+
+    </div>
+
+    <div class="selection-restore">
+
+        <label for="loadSelectionCode">
+            ¿Ya tienes un código?
+        </label>
+
+        <input
+            id="loadSelectionCode"
+            type="text"
+            autocomplete="off"
+            placeholder="KM-XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"
+        >
+
+        <button
+            class="secondary"
+            id="loadSelection"
+            type="button">
+
+            Recuperar selección
+
+        </button>
+
+    </div>
+
+    <p
+        id="selectionStatus"
+        class="selection-status"
+        role="status"
+        aria-live="polite">
+    </p>
+
+</section>
 
         <div class="cart-bottom">
 
@@ -715,6 +799,52 @@
                 Envío e impuestos por confirmar.
 
             </small>
+
+            
+<!-- GUARDAR Y RECUPERAR SELECCION -->
+<div class="selection-tools">
+
+    <div id="selectionCodeBox" class="notice" hidden>
+        <p>Tu código de recuperación:</p>
+
+        <strong id="selectionCodeValue"></strong>
+
+        <button
+            type="button"
+            class="secondary"
+            id="copySelectionCode">
+            Copiar código
+        </button>
+    </div>
+
+    <label for="loadSelectionCode">
+        Código de recuperación
+
+        <input
+            id="loadSelectionCode"
+            type="text"
+            placeholder="KM-XXXX-XXXX-XXXX"
+            autocomplete="off">
+    </label>
+
+    <button
+        type="button"
+        class="secondary"
+        id="saveSelection">
+        Guardar carrito y favoritos
+    </button>
+
+    <button
+        type="button"
+        class="secondary"
+        id="loadSelection">
+        Recuperar selección
+    </button>
+
+    <p id="selectionStatus" role="status"></p>
+
+</div>
+<!-- FIN GUARDAR Y RECUPERAR -->
 
             <button
                 class="primary"
