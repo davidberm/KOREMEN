@@ -1167,3 +1167,56 @@ body:has(#checkoutModal[open]) #km73Float {
     }
 
 }
+
+
+
+/* =========================================
+   KOREMEN V7.4.4
+   PURPLE COLOR INTENSITY
+========================================= */
+
+/* CUATRO MUNDOS - CATEGORIAS */
+
+.category-card {
+
+    background:radial-gradient(
+        ellipse at 60% 40%,
+        color-mix(
+            in srgb,
+            var(--card, #7553a4) 65%,
+            #8a4ed0 35%
+        ) 0%,
+        #302044 50%,
+        #15111c 85%
+    );
+
+}
+
+/* CATALOGO GENERAL */
+
+.card-art {
+
+    background:radial-gradient(
+        ellipse at 50% 45%,
+        color-mix(
+            in srgb,
+            var(--card, #7553a4) 65%,
+            #8a4ed0 35%
+        ) 0%,
+        #302044 50%,
+        #160e23 85%
+    );
+
+}
+
+/* INTENSIDAD DE LOS ENVASES */
+
+.category-card img,
+.card-art img {
+
+    filter:
+        brightness(1.06)
+        saturate(1.15)
+        drop-shadow(14px 25px 18px #0008);
+
+}
