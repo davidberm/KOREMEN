@@ -747,6 +747,8 @@ art.append(
                 }
 
 
+                kmRefreshCategoryStock();
+
                 if(changed){
 
                     renderCatalog();

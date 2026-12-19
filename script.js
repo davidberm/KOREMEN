@@ -1486,6 +1486,59 @@ createParticles();
    CATEGORÍAS DINÁMICAS
 ========================================= */
 
+
+/* =========================================
+   KOREMEN CATEGORY STOCK V7.4.3
+========================================= */
+
+function kmRefreshCategoryStock() {
+
+    document.querySelectorAll(
+        '#categoryGrid .category-card'
+    ).forEach(card => {
+
+        const categoryId = Number(
+            card.dataset.category
+        );
+
+        const categoryProducts = products.filter(
+            p => p && p.cat === categoryId
+        );
+
+        const soldOut =
+
+            categoryProducts.length > 0 &&
+
+            categoryProducts.every(
+                p => p.stock === 0
+            );
+
+        const existing = card.querySelector(
+            ':scope > .km-stock-layer'
+        );
+
+        if (soldOut && !existing) {
+
+            kmStockRibbonIn(
+                card,
+                { stock: 0 }
+            );
+
+        } else if (!soldOut && existing) {
+
+            existing.remove();
+
+        }
+
+        card.classList.toggle(
+            'km-category-sold-out',
+            soldOut
+        );
+
+    });
+
+}
+
 function renderCategories() {
 
     $('categoryGrid').innerHTML = categories.map(
