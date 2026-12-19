@@ -95,6 +95,42 @@ export default {
                 });
             }
 
+            // CONFIGURACION DE PROMOCIONES Y ENVIOS
+
+if (url.pathname === "/api/store-settings") {
+
+    const settings = await supabaseRequest(
+        env,
+        "km_store_settings?select=free_shipping_enabled,free_shipping_minimum&limit=1",
+        true
+    );
+
+    if (!settings.length) {
+
+        return json({
+            success: false,
+            error: "Configuracion no disponible"
+        }, 503);
+
+    }
+
+    return json({
+
+        success: true,
+
+        free_shipping_enabled:
+            settings[0].free_shipping_enabled,
+
+        free_shipping_minimum:
+            Number(settings[0].free_shipping_minimum),
+
+        currency: "USD",
+
+        country: "EC"
+
+    });
+
+}
             // CATEGORIAS PUBLICAS
 
             if (url.pathname === "/api/categories") {
