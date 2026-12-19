@@ -843,6 +843,8 @@ updateSelectionUI();
 
 function notify(text) {
 
+    $('toast').classList.remove('km-stock-warning');
+
     $('toast').textContent = text;
 
     $('toast').classList.add('show');
@@ -1924,6 +1926,8 @@ $('minus').onclick = () => {
 
 $('plus').onclick = () => {
 
+    if (!kmCanAdd(selected, quantity + 1)) return;
+
     quantity = Math.min(99, quantity + 1);
 
     $('quantity').textContent = quantity;
@@ -2239,10 +2243,10 @@ async function refreshCartQuote() {
 
                 ? "Compra de demostración. Pago no habilitado."
 
-                : "Stock pendiente de actualización. Solo demostración.";
+                : "Algunos productos ya no tienen stock suficiente. Actualiza tu bolsa.";
 
 
-        $('checkout').disabled = false;
+        $('checkout').disabled = !result.stock_available;
 
 
     } catch (error) {
@@ -2426,7 +2430,112 @@ function renderCart() {
 }
 
 
+
+/* =========================================
+   KOREMEN STOCK PROTECTION V7.4.2
+========================================= */
+
+function kmStockWarning(message) {
+
+    const modal = $('productModal');
+
+    if (modal?.open) {
+
+        modal.querySelector(
+            '.km-stock-alert'
+        )?.remove();
+
+        const alert = document.createElement('p');
+
+        alert.className = 'km-stock-alert';
+
+        alert.setAttribute('role', 'alert');
+
+        alert.textContent = message;
+
+        $('detailAdd').insertAdjacentElement(
+            'afterend',
+            alert
+        );
+
+        setTimeout(() => {
+            alert.remove();
+        }, 3500);
+
+    } else {
+
+        notify(message);
+
+        $('toast').classList.add(
+            'km-stock-warning'
+        );
+
+    }
+
+}
+
+
+function kmCanAdd(id, amount = 1) {
+
+    const p = products[id];
+
+    if (!p) return false;
+
+    if (
+        !Number.isInteger(p.stock) ||
+        p.stock < 0
+    ) {
+
+        kmStockWarning(
+            'Verificando disponibilidad. Intenta nuevamente.'
+        );
+
+        return false;
+
+    }
+
+    if (p.stock === 0) {
+
+        kmStockWarning(
+            'Sin stock por el momento. Proximamente disponible.'
+        );
+
+        return false;
+
+    }
+
+    const requested =
+        Number(bag[id] || 0) + Number(amount);
+
+    if (requested > p.stock) {
+
+        kmStockWarning(
+            'Stock limitado. Solo quedan ' +
+            p.stock +
+            ' unidades disponibles.'
+        );
+
+        return false;
+
+    }
+
+    if (requested > 99) {
+
+        kmStockWarning(
+            'Cantidad maxima permitida: 99 unidades.'
+        );
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
 function add(id, n = 1) {
+
+    if (!kmCanAdd(id, n)) return false;
 
     if (!products[id]) return;
 
@@ -2442,6 +2551,8 @@ function add(id, n = 1) {
     queueSelectionSync();
 
     notify('Añadido a tu bolsa');
+
+    return true;
 
 }
 
@@ -2480,7 +2591,7 @@ $('heroAdd').onclick = () => {
 
 $('detailAdd').onclick = () => {
 
-    add(selected, quantity);
+    if (!add(selected, quantity)) return;
 
     $('productModal').close();
 
@@ -2558,6 +2669,40 @@ function clearProof() {
 $('checkout').onclick = () => {
 
     if (!kmQuote || !subtotal()) return;
+
+    if (kmQuote.stock_available !== true) {
+
+        kmStockWarning(
+            'No hay stock suficiente para continuar.'
+        );
+
+        return;
+
+    }
+
+    const unavailable = Object.keys(bag).some(id => {
+
+        const p = products[id];
+
+        return (
+            !p ||
+            !Number.isInteger(p.stock) ||
+            Number(bag[id]) > p.stock
+        );
+
+    });
+
+    if (unavailable) {
+
+        kmStockWarning(
+            'Algunos productos de tu bolsa ya no estan disponibles.'
+        );
+
+        refreshCartQuote();
+
+        return;
+
+    }
 
     kmCheckoutQuote = kmQuote;
 
@@ -3054,6 +3199,11 @@ document.addEventListener('click', e => {
     } else if ('change' in d) {
 
         const id = +d.change;
+
+        if (
+            Number(d.delta) > 0 &&
+            !kmCanAdd(id, Number(d.delta))
+        ) return;
 
         bag[id] = Math.min(
 

@@ -984,3 +984,93 @@ body:has(#checkoutModal[open]) #km73Float {
     }
 
 }
+
+
+/* =========================================
+   KOREMEN STOCK PROTECTION V7.4.2
+========================================= */
+
+#toast.km-stock-warning,
+.km-stock-alert {
+
+    color:#ffffff;
+
+    background:linear-gradient(
+        120deg,
+        #350b22,
+        #921839,
+        #4b102d
+    );
+
+    background-size:200% 100%;
+
+    border:1px solid #ff537c;
+
+    box-shadow:
+        0 0 18px #ff285855,
+        0 0 32px #ff285833;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    animation:kmStockAlertGlow 2s ease-in-out infinite;
+
+}
+
+.km-stock-alert {
+
+    display:block;
+
+    width:100%;
+
+    flex-basis:100%;
+
+    padding:14px 16px;
+
+    margin:12px 0;
+
+    border-radius:10px;
+
+    line-height:1.5;
+
+    text-align:center;
+
+}
+
+@keyframes kmStockAlertGlow {
+
+    0%,100% {
+
+        background-position:0% 50%;
+
+        box-shadow:
+            0 0 12px #ff285844,
+            0 0 20px #ff285822;
+
+    }
+
+    50% {
+
+        background-position:100% 50%;
+
+        box-shadow:
+            0 0 20px #ff285899,
+            0 0 35px #ff285855;
+
+    }
+
+}
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media(prefers-reduced-motion:reduce) {
+
+    #toast.km-stock-warning,
+    .km-stock-alert {
+
+        animation:none !important;
+
+    }
+
+}
