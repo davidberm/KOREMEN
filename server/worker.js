@@ -1,4 +1,5 @@
 import { handleSelections } from "./selections.js";
+import { handleCheckout } from "./checkout.js";
 async function supabaseRequest(env, path, privileged = false) {
 
     const key = privileged
@@ -37,6 +38,11 @@ export default {
     async fetch(request, env) {
 
         const url = new URL(request.url);
+        if (url.pathname.startsWith("/api/checkout/")) {
+
+    return handleCheckout(request, env);
+
+}
         if (url.pathname.startsWith("/api/selections/")) {
     return handleSelections(request, env);
 }
