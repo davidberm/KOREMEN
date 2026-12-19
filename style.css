@@ -2870,3 +2870,180 @@ html.km-motion .marquee div {
     animation-play-state: running !important;
 
 }
+
+/* =========================================
+   KOREMEN V7.1
+   PROMOCIONES Y CUPONES
+========================================= */
+
+.km-promotions {
+    display: grid;
+    gap: 18px;
+    padding: 12px 0;
+}
+
+.km-shipping {
+    display: grid;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid rgba(166, 110, 255, .28);
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        rgba(112, 55, 180, .20),
+        rgba(112, 55, 180, .04)
+    );
+}
+
+.km-shipping-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #b994ff;
+}
+
+.km-shipping strong {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.km-shipping small {
+    opacity: .75;
+    font-size: 12px;
+}
+
+#kmShippingProgress {
+    width: 100%;
+    height: 9px;
+    border-radius: 30px;
+    overflow: hidden;
+    border: none;
+    accent-color: #a478f2;
+}
+
+#kmShippingProgress::-webkit-progress-bar {
+    background: rgba(140, 110, 170, .25);
+    border-radius: 30px;
+}
+
+#kmShippingProgress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #7040c8,
+        #c096ff
+    );
+    border-radius: 30px;
+    transition: width .4s ease;
+}
+
+.km-shipping.is-free {
+    border-color: rgba(66, 210, 145, .55);
+}
+
+.km-shipping.is-free strong {
+    color: #55dda0;
+}
+
+.km-shipping.is-free progress {
+    accent-color: #55dda0;
+}
+
+.km-shipping.is-free
+#kmShippingProgress::-webkit-progress-value {
+    background: #55dda0;
+}
+
+.km-coupon {
+    display: grid;
+    gap: 10px;
+}
+
+.km-coupon label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.km-coupon-row {
+    display: flex;
+    gap: 8px;
+}
+
+#kmCouponInput {
+    min-width: 0;
+    flex: 1;
+    width: 100%;
+    padding: 13px;
+    text-transform: uppercase;
+}
+
+#kmCouponApply {
+    flex-shrink: 0;
+    padding: 10px 14px;
+}
+
+#kmCouponStatus {
+    min-height: 16px;
+    font-size: 12px;
+}
+
+#kmCouponRemove {
+    justify-self: start;
+}
+
+#kmCouponRemove[hidden] {
+    display: none;
+}
+
+.km-totals {
+    display: grid;
+    gap: 12px;
+}
+
+.km-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.km-final-total {
+    padding-top: 18px;
+    border-top: 1px solid rgba(150, 150, 150, .25);
+    font-size: 19px;
+}
+
+#kmDiscount {
+    color: #55dda0;
+}
+
+#kmFinalTotal {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+#kmStockStatus {
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: .8;
+}
+
+@media (max-width: 480px) {
+
+    .km-promotions {
+        gap: 15px;
+    }
+
+    .km-shipping {
+        padding: 14px;
+    }
+
+    #kmCouponInput {
+        font-size: 16px;
+    }
+
+    #kmFinalTotal {
+        font-size: 24px;
+    }
+
+}

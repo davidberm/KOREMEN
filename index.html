@@ -794,11 +794,115 @@
 
             </div>
 
-            <small>
+            <!-- PROMOCIONES KOREMEN -->
 
-                Envío e impuestos por confirmar.
+<section class="km-promotions">
 
-            </small>
+    <div class="km-shipping">
+
+        <span class="km-shipping-title">
+            ENVÍOS A TODO ECUADOR
+        </span>
+
+        <strong id="kmShippingMessage">
+            Calculando envío...
+        </strong>
+
+        <progress
+            id="kmShippingProgress"
+            value="0"
+            max="1">
+        </progress>
+
+        <small id="kmShippingHint">
+            Envío gratuito desde $50
+        </small>
+
+    </div>
+
+    <div class="km-coupon">
+
+        <label for="kmCouponInput">
+            Canjear cupón
+        </label>
+
+        <div class="km-coupon-row">
+
+            <input
+                id="kmCouponInput"
+                type="text"
+                placeholder="Código de descuento"
+                autocomplete="off"
+                maxlength="48"
+            >
+
+            <button
+                id="kmCouponApply"
+                class="secondary"
+                type="button">
+
+                Aplicar
+
+            </button>
+
+        </div>
+
+        <button
+            class="secondary"
+            id="kmCouponRemove"
+            type="button"
+            hidden>
+
+            Quitar cupón
+
+        </button>
+
+        <small
+            id="kmCouponStatus"
+            role="status"
+            aria-live="polite">
+        </small>
+
+    </div>
+
+    <div class="km-totals">
+
+        <div class="km-total-row">
+
+            <span>Descuento</span>
+
+            <strong id="kmDiscount">$0.00</strong>
+
+        </div>
+
+        <div class="km-total-row">
+
+            <span>Envío</span>
+
+            <strong id="kmShippingCost">
+                Por calcular
+            </strong>
+
+        </div>
+
+        <div class="km-total-row km-final-total">
+
+            <span id="kmFinalLabel">
+                Total
+            </span>
+
+            <strong id="kmFinalTotal">—</strong>
+
+        </div>
+
+        <small
+            id="kmStockStatus"
+            role="status">
+        </small>
+
+    </div>
+
+</section>
 
             <button
                 class="primary"

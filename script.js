@@ -1856,6 +1856,395 @@ function subtotal() {
 
 }
 
+/* =========================================
+   KOREMEN V7.1
+   COTIZACIONES Y CUPONES
+========================================= */
+
+let kmQuote = null;
+
+let kmCheckoutQuote = null;
+
+let kmCouponCode = "";
+
+let kmQuoteVersion = 0;
+
+
+async function refreshCartQuote() {
+
+    const version = ++kmQuoteVersion;
+
+    kmQuote = null;
+
+    $('checkout').disabled = true;
+
+    $('kmFinalTotal').textContent = "—";
+
+    $('kmDiscount').textContent = "—";
+
+    $('kmShippingCost').textContent = "Por calcular";
+
+    $('kmShippingProgress').value = 0;
+
+    $('kmShippingMessage').textContent =
+
+        "Calculando envío...";
+
+    $('kmShippingMessage')
+        .closest('.km-shipping')
+        .classList.remove('is-free');
+
+    $('kmStockStatus').textContent = "";
+
+
+    const items = Object.entries(bag)
+
+        .filter(([id, quantity]) => quantity > 0)
+
+        .map(([id, quantity]) => ({
+
+            product_id: String(id),
+
+            quantity: Number(quantity)
+
+        }));
+
+
+    if (!items.length) {
+
+        kmCouponCode = "";
+
+        $('kmCouponInput').value = "";
+
+        $('kmCouponStatus').textContent = "";
+
+        $('kmCouponRemove').hidden = true;
+
+        $('kmCouponApply').disabled = true;
+
+        $('kmDiscount').textContent = money(0);
+
+        $('kmFinalTotal').textContent = money(0);
+
+        $('kmShippingMessage').textContent =
+
+            "Añade productos a tu bolsa.";
+
+        return;
+
+    }
+
+
+    if ($('cart').hidden) {
+
+        return;
+
+    }
+
+
+    $('kmCouponApply').disabled = true;
+
+    $('kmCouponStatus').textContent = "";
+
+    $('kmCouponRemove').hidden = !kmCouponCode;
+
+
+    try {
+
+        const response = await fetch(
+
+            '/api/checkout/quote',
+
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    cart: items,
+
+                    coupon: kmCouponCode
+
+                })
+
+            }
+
+        );
+
+
+        const result = await response.json();
+
+
+        if (version !== kmQuoteVersion) {
+
+            return;
+
+        }
+
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+
+                result.error ||
+
+                "No se pudo calcular el carrito"
+
+            );
+
+        }
+
+
+        kmQuote = result;
+
+
+        /* SUBTOTAL REAL */
+
+        $('total').textContent =
+
+            money(result.subtotal);
+
+
+        /* DESCUENTO */
+
+        $('kmDiscount').textContent =
+
+            result.discount > 0
+
+                ? "-" + money(result.discount)
+
+                : money(0);
+
+
+        /* CUPON */
+
+        $('kmCouponStatus').textContent =
+
+            result.coupon?.message || "";
+
+
+        if (result.coupon?.applied) {
+
+            kmCouponCode = result.coupon.code;
+
+            $('kmCouponInput').value = kmCouponCode;
+
+            $('kmCouponStatus').style.color = "#55dda0";
+
+            $('kmCouponRemove').hidden = false;
+
+        } else {
+
+            kmCouponCode = "";
+
+            $('kmCouponStatus').style.color = "#f18b8b";
+
+            $('kmCouponRemove').hidden = true;
+
+        }
+
+
+        /* ENVIO */
+
+        const minimum = Number(
+
+            result.free_shipping_minimum
+
+        );
+
+        $('kmShippingHint').textContent =
+
+            "Envío gratuito desde " + money(minimum);
+
+        $('kmShippingProgress').value =
+
+            minimum > 0
+
+                ? Math.min(
+
+                    1,
+
+                    result.amount_before_shipping / minimum
+
+                )
+
+                : 0;
+
+
+        const shippingBox =
+
+            $('kmShippingMessage').closest('.km-shipping');
+
+
+        shippingBox.hidden =
+
+            result.free_shipping_enabled === false;
+
+
+        if (result.free_shipping) {
+
+            shippingBox.classList.add('is-free');
+
+            $('kmShippingMessage').textContent =
+
+                "¡Conseguiste envío gratis!";
+
+            $('kmShippingCost').textContent = "GRATIS";
+
+            $('kmFinalLabel').textContent = "Total";
+
+            $('kmFinalTotal').textContent =
+
+                money(result.total);
+
+        } else {
+
+            shippingBox.classList.remove('is-free');
+
+            $('kmShippingMessage').textContent =
+
+                "Te faltan " +
+
+                money(result.free_shipping_remaining) +
+
+                " para obtener envío gratis.";
+
+            $('kmShippingCost').textContent =
+
+                "Por cotizar";
+
+            $('kmFinalLabel').textContent =
+
+                "Total sin envío";
+
+            $('kmFinalTotal').textContent =
+
+                money(result.amount_before_shipping);
+
+        }
+
+
+        /* INVENTARIO Y DEMOSTRACION */
+
+        $('kmStockStatus').textContent =
+
+            result.stock_available
+
+                ? "Compra de demostración. Pago no habilitado."
+
+                : "Stock pendiente de actualización. Solo demostración.";
+
+
+        $('checkout').disabled = false;
+
+
+    } catch (error) {
+
+        if (version !== kmQuoteVersion) return;
+
+        kmQuote = null;
+
+        $('kmFinalTotal').textContent = "—";
+
+        $('kmShippingMessage').textContent =
+
+            "No se pudo calcular el envío.";
+
+        $('kmCouponStatus').textContent =
+
+            "Error de conexión. Intenta nuevamente.";
+
+        $('checkout').disabled = true;
+
+        console.error("KOREMEN QUOTE:", error);
+
+
+    } finally {
+
+        if (version === kmQuoteVersion) {
+
+            $('kmCouponApply').disabled = false;
+
+        }
+
+    }
+
+}
+
+
+/* APLICAR CUPON */
+
+$('kmCouponApply').onclick = () => {
+
+    kmCouponCode = $('kmCouponInput')
+
+        .value
+
+        .trim()
+
+        .toUpperCase();
+
+
+    refreshCartQuote();
+
+};
+
+
+/* APLICAR MEDIANTE ENTER */
+
+$('kmCouponInput').addEventListener(
+
+    'keydown',
+
+    event => {
+
+        if (event.key === 'Enter') {
+
+            event.preventDefault();
+
+            $('kmCouponApply').click();
+
+        }
+
+    }
+
+);
+
+
+/* ELIMINAR CUPON */
+
+$('kmCouponRemove').onclick = () => {
+
+    kmCouponCode = "";
+
+    $('kmCouponInput').value = "";
+
+    refreshCartQuote();
+
+};
+
+
+/* TEXTO DEL TOTAL */
+
+function kmOrderTotal(quote) {
+
+    if (quote.free_shipping) {
+
+        return money(quote.total) + " · Envío gratis";
+
+    }
+
+    return money(quote.amount_before_shipping) +
+
+        " + envío por confirmar";
+
+}
 
 function renderCart() {
 
@@ -1867,7 +2256,7 @@ function renderCart() {
 
     $('total').textContent = money(subtotal());
 
-    $('checkout').disabled = !subtotal();
+    refreshCartQuote();
 
     $('cartItems').innerHTML = products
 
@@ -1968,9 +2357,11 @@ function cart(open) {
 
     if (open) {
 
-        $('cartClose').focus();
+    $('cartClose').focus();
 
-    }
+    refreshCartQuote();
+
+}
 
 }
 
@@ -2065,7 +2456,9 @@ function clearProof() {
 
 $('checkout').onclick = () => {
 
-    if (!subtotal()) return;
+    if (!kmQuote || !subtotal()) return;
+
+    kmCheckoutQuote = kmQuote;
 
     cart(false);
 
@@ -2083,9 +2476,9 @@ $('checkout').onclick = () => {
 
     $('payTotal').textContent =
 
-        'Subtotal de referencia: ' +
+    'Total de referencia: ' +
 
-        money(subtotal());
+    kmOrderTotal(kmCheckoutQuote);
 
     step(1);
 
@@ -2117,10 +2510,11 @@ $('checkoutModal').addEventListener('close', () => {
 
 
 /* DATOS DE ENVÍO */
-
 $('shippingForm').onsubmit = e => {
 
     e.preventDefault();
+
+    if (!kmCheckoutQuote) return;
 
     order = {
 
@@ -2130,28 +2524,33 @@ $('shippingForm').onsubmit = e => {
 
         ),
 
-        items: products
+        items: kmCheckoutQuote.items.map(item => ({
 
-            .filter(p => bag[p.id])
+            name: item.name,
 
-            .map(p => ({
+            qty: item.quantity,
 
-                name: p.name,
+            price: item.unit_price
 
-                qty: bag[p.id],
+        })),
 
-                price: p.price
+        subtotal: kmCheckoutQuote.subtotal,
 
-            })),
+        discount: kmCheckoutQuote.discount,
 
-        subtotal: subtotal()
+        coupon: kmCheckoutQuote.coupon?.code || null,
+
+        shippingCost: kmCheckoutQuote.shipping_cost,
+
+        total: kmCheckoutQuote.total,
+
+        quote: kmCheckoutQuote
 
     };
 
     step(2);
 
 };
-
 
 /* BANCO */
 
@@ -2244,7 +2643,7 @@ $('proofForm').onsubmit = e => {
 
         order.code + ' · ' +
 
-        money(order.subtotal) + ' · ' +
+        kmOrderTotal(order.quote) + ' · ' +
 
         order.shipping.city + ' · ' +
 
@@ -2279,7 +2678,21 @@ function summaryFile() {
 
         'Subtotal: ' + money(order.subtotal),
 
-        'Envío e impuestos: por confirmar',
+'Descuento: ' + money(order.discount),
+
+'Cupón: ' + (order.coupon || 'Ninguno'),
+
+'Envío: ' + (
+
+    order.shippingCost === 0
+
+        ? 'GRATIS'
+
+        : 'Por cotizar'
+
+),
+
+'Total: ' + kmOrderTotal(order.quote),
 
         'Banco de origen: ' + order.bank,
 

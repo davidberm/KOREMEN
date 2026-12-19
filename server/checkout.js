@@ -303,11 +303,160 @@ export async function handleCheckout(request, env) {
         }
 
 
-        /* DESCUENTOS */
+        /* =========================================
+   SISTEMA DE CUPONES KOREMEN
+========================================= */
 
-        const discountCents = 0;
+let discountCents = 0;
 
-        const netCents = subtotalCents - discountCents;
+let couponApplied = false;
+
+let couponMessage = "";
+
+let appliedCouponCode = null;
+
+const couponCode = String(body.coupon ?? "")
+    .trim()
+    .toUpperCase();
+
+
+if (couponCode) {
+
+    couponMessage =
+        "Cupon invalido, vencido o no disponible.";
+
+    if (/^[A-Z0-9_-]{3,48}$/.test(couponCode)) {
+
+        const coupons = await database(
+
+            env,
+
+            "km_coupons?" +
+
+            "select=code,discount_type,discount_value," +
+
+            "minimum_purchase,starts_at,expires_at," +
+
+            "max_uses,used_count,active" +
+
+            "&code=eq." + encodeURIComponent(couponCode) +
+
+            "&active=eq.true&limit=1"
+
+        );
+
+        const coupon = coupons[0];
+
+        if (coupon) {
+
+            const now = Date.now();
+
+            const starts = coupon.starts_at
+
+                ? new Date(coupon.starts_at).getTime()
+
+                : -Infinity;
+
+            const expires = coupon.expires_at
+
+                ? new Date(coupon.expires_at).getTime()
+
+                : Infinity;
+
+            const validDate =
+
+                now >= starts && now < expires;
+
+            const availableUses =
+
+                coupon.max_uses === null ||
+
+                Number(coupon.used_count) <
+                Number(coupon.max_uses);
+
+            const minimumPurchaseCents = Math.round(
+
+                Number(coupon.minimum_purchase) * 100
+
+            );
+
+            const value = Number(coupon.discount_value);
+
+            if (validDate && availableUses) {
+
+                if (subtotalCents < minimumPurchaseCents) {
+
+                    couponMessage =
+
+                        "Compra minima requerida: $" +
+
+                        (minimumPurchaseCents / 100)
+                            .toFixed(2);
+
+                } else if (
+
+                    coupon.discount_type === "percentage" &&
+
+                    value > 0 && value <= 100
+
+                ) {
+
+                    discountCents = Math.round(
+
+                        subtotalCents * value / 100
+
+                    );
+
+                    couponApplied = true;
+
+                } else if (
+
+                    coupon.discount_type === "fixed" &&
+
+                    Number.isFinite(value) &&
+
+                    value > 0
+
+                ) {
+
+                    discountCents = Math.round(
+
+                        value * 100
+
+                    );
+
+                    couponApplied = true;
+
+                }
+
+            }
+
+        }
+
+    }
+
+}
+
+
+discountCents = Math.min(
+
+    subtotalCents,
+
+    Math.max(0, discountCents)
+
+);
+
+
+if (couponApplied) {
+
+    appliedCouponCode = couponCode;
+
+    couponMessage = "Cupon aplicado correctamente.";
+
+}
+
+
+const netCents = subtotalCents - discountCents;
 
 
         /* ENVIO GRATUITO */
@@ -348,6 +497,18 @@ export async function handleCheckout(request, env) {
             subtotal: subtotalCents / 100,
 
             discount: discountCents / 100,
+            coupon: {
+
+    code: appliedCouponCode,
+
+    applied: couponApplied,
+
+    message: couponMessage
+
+},
+
+free_shipping_enabled:
+    config.free_shipping_enabled === true,
 
             amount_before_shipping: netCents / 100,
 
