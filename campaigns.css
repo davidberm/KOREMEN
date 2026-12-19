@@ -772,3 +772,215 @@ body:has(#checkoutModal[open]) #km73Float {
     }
 }
 
+
+
+/* =========================================
+   KOREMEN STOCK WARNING V7.4.1
+========================================= */
+
+.km-stock-layer {
+
+    position:absolute;
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:8;
+
+    pointer-events:none;
+
+    border-radius:inherit;
+
+}
+
+.km-stock-ribbon {
+
+    position:absolute;
+
+    right:-48px;
+    bottom:32px;
+
+    width:200px;
+
+    padding:7px 0;
+
+    display:block;
+
+    text-align:center;
+
+    white-space:nowrap;
+
+    transform:rotate(-45deg);
+
+    color:#fff;
+
+    font-size:12px;
+    font-weight:900;
+
+    letter-spacing:2px;
+
+    line-height:1.2;
+
+    background:linear-gradient(
+        110deg,
+        #7c102c 0%,
+        #b91c42 25%,
+        #ff3159 45%,
+        #e32965 60%,
+        #84102b 100%
+    );
+
+    background-size:250% 100%;
+
+    border-top:1px solid #ff9ab7;
+
+    border-bottom:1px solid #ff9ab7;
+
+    text-shadow:
+        0 1px 3px #450013,
+        0 0 10px #ffc9d8;
+
+    box-shadow:
+        0 0 12px #ff245c88,
+        0 0 24px #ff236344;
+
+    overflow:hidden;
+
+    animation:
+        kmStockFlow 4s linear infinite,
+        kmStockPulse 2.6s ease-in-out infinite;
+
+}
+
+.km-stock-ribbon::after {
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    bottom:0;
+
+    left:-85%;
+
+    width:45%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #ffffff65,
+        transparent
+    );
+
+    transform:skewX(-25deg);
+
+    animation:kmStockShine 3.2s ease-in-out infinite;
+
+}
+
+.hero-art .km-stock-ribbon,
+.detail-art .km-stock-ribbon {
+
+    width:245px;
+
+    right:-55px;
+
+    bottom:44px;
+
+    font-size:14px;
+
+    padding:10px 0;
+
+}
+
+@keyframes kmStockFlow {
+
+    from {
+        background-position:0% 50%;
+    }
+
+    to {
+        background-position:250% 50%;
+    }
+
+}
+
+@keyframes kmStockPulse {
+
+    0%,100% {
+
+        box-shadow:
+            0 0 10px #ff245c88,
+            0 0 20px #ff236344;
+
+    }
+
+    50% {
+
+        box-shadow:
+            0 0 16px #ff245cbb,
+            0 0 32px #ff236388;
+
+    }
+
+}
+
+@keyframes kmStockShine {
+
+    0%,30% {
+        left:-85%;
+    }
+
+    75%,100% {
+        left:150%;
+    }
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+
+    .km-stock-ribbon {
+
+        width:160px;
+
+        right:-40px;
+
+        bottom:25px;
+
+        font-size:10px;
+
+        letter-spacing:1px;
+
+        padding:6px 0;
+
+    }
+
+    .hero-art .km-stock-ribbon,
+    .detail-art .km-stock-ribbon {
+
+        width:200px;
+
+        right:-48px;
+
+        bottom:34px;
+
+        font-size:11px;
+
+        padding:7px 0;
+
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .km-stock-ribbon,
+    .km-stock-ribbon::after {
+
+        animation:none !important;
+
+    }
+
+}

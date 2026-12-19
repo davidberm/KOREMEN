@@ -103,7 +103,7 @@
 
                 products[id].price,
 
-                products[id].size
+                products[id].size, products[id].stock
 
             ])
 
@@ -196,7 +196,9 @@
                 canvas.setAttribute('aria-hidden','true');
 
 
-                art.append(
+                kmStockRibbonIn(art, p);
+
+art.append(
 
                     node('span','km73-halo'),
 
@@ -687,6 +689,23 @@
 
                     const price=Number(r.price);
 
+                    const stock = Number(r.stock);
+
+                    if (
+                        p &&
+                        r.stock !== null &&
+                        r.stock !== undefined &&
+                        Number.isInteger(stock) &&
+                        stock >= 0 &&
+                        p.stock !== stock
+                    ) {
+
+                        p.stock = stock;
+
+                        changed = true;
+
+                    }
+
 
                     if(
 
@@ -735,6 +754,17 @@
                     renderCart();
 
                     if(!transitioning)updateHero();
+
+                    if (
+                        document.getElementById('productModal')?.open
+                    ) {
+
+                        kmStockRibbonIn(
+                            document.getElementById('detailArt'),
+                            products[selected]
+                        );
+
+                    }
 
                 }
 

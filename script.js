@@ -6,6 +6,47 @@
 
 'use strict';
 
+/* =========================================
+   KOREMEN STOCK WARNING V7.4.1
+========================================= */
+
+function kmStockRibbon(product) {
+
+    if (
+        !product ||
+        product.stock !== 0
+    ) return '';
+
+    return `
+        <span class="km-stock-layer">
+            <span class="km-stock-ribbon">
+                SIN STOCK
+            </span>
+        </span>
+    `;
+
+}
+
+function kmStockRibbonIn(element, product) {
+
+    if (!element) return;
+
+    element.querySelector(
+        ':scope > .km-stock-layer'
+    )?.remove();
+
+    if (product && product.stock === 0) {
+
+        element.insertAdjacentHTML(
+            'beforeend',
+            kmStockRibbon(product)
+        );
+
+    }
+
+}
+
+
 
 /* FUNCIONES GENERALES */
 
@@ -1097,6 +1138,8 @@ function updateHero() {
 
     $('heroPrice').textContent = money(p.price);
 
+    kmStockRibbonIn($('heroArt'), p);
+
     $('heroSize').textContent = p.size;
 
     $('heroCat').textContent = categories[p.cat];
@@ -1595,7 +1638,8 @@ function renderCatalog() {
                 tabindex="0"
                 aria-label="Explorar ${p.name}">
 
-                <span class="word">
+                ${kmStockRibbon(p)}
+<span class="word">
 
                     ${p.word}
 
@@ -1786,6 +1830,8 @@ function openProduct(id) {
     );
 
     $('detailWord').textContent = p.word;
+
+    kmStockRibbonIn($('detailArt'), p);
 
     $('detailCategory').textContent =
 
