@@ -137,7 +137,127 @@ if (url.pathname === "/api/store-settings") {
     });
 
 }
-            // CATEGORIAS PUBLICAS
+            if (url.pathname === "/api/marketing") {
+
+    const [settings,coupons] = await Promise.all([
+
+        supabaseRequest(
+
+            env,
+
+            "km_marketing?select=*&id=eq.1",
+
+            true
+
+        ),
+
+        supabaseRequest(
+
+            env,
+
+            "km_coupons?select=code,description,discount_type,discount_value,minimum_purchase,starts_at,expires_at,max_uses,used_count&active=eq.true&public_visible=eq.true",
+
+            true
+
+        )
+
+    ]);
+
+
+    const cfg = settings[0] || {};
+
+    const now = Date.now();
+
+
+    const active = coupons.filter(c =>
+
+        now >= (
+
+            c.starts_at
+                ? Date.parse(c.starts_at)
+                : -Infinity
+
+        ) &&
+
+        now < (
+
+            c.expires_at
+                ? Date.parse(c.expires_at)
+                : Infinity
+
+        ) &&
+
+        (
+            c.max_uses === null ||
+
+            c.used_count < c.max_uses
+        )
+
+    );
+
+
+    const drop =
+
+        cfg.drop_enabled === true &&
+
+        !!cfg.drop_at &&
+
+        Number.isFinite(Date.parse(cfg.drop_at));
+
+
+    return json({
+
+        success:true,
+
+        bestsellers_enabled:
+            cfg.bestsellers_enabled !== false,
+
+        bestseller_ids:
+            cfg.bestseller_ids || [0,1,2,3],
+
+        server_time:now,
+
+        coupons:active.map(c=>({
+
+            code:c.code,
+
+            description:c.description,
+
+            discount_type:c.discount_type,
+
+            discount_value:c.discount_value,
+
+            minimum_purchase:c.minimum_purchase,
+
+            expires_at:c.expires_at
+
+        })),
+
+        drop:drop ? {
+
+            title:cfg.drop_title,
+
+            at:cfg.drop_at,
+
+            floating:
+                cfg.show_floating_drop === true,
+
+            released:
+
+                now >= Date.parse(cfg.drop_at) &&
+
+                active.some(
+                    c=>c.code===cfg.drop_coupon_code
+                )
+
+        } : null
+
+    });
+
+}
+
+
+// CATEGORIAS PUBLICAS
 
             if (url.pathname === "/api/categories") {
 

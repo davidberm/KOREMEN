@@ -264,7 +264,7 @@ export async function handleCheckout(request, env) {
 
             if (
                 !Number.isSafeInteger(priceCents) ||
-                priceCents < 0
+                priceCents <= 0
             ) {
 
                 throw new Error("Precio invalido");

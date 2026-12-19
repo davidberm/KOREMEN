@@ -12,13 +12,15 @@
     <meta name="theme-color" content="#100c18">
 
     <title>KOREMEN — Define tu esencia</title>
-<link rel="stylesheet" href="style.css?v=6.5">
+<link rel="stylesheet" href="style.css?v=7.3">
 
 <link rel="icon"
       href="assets/icon.svg"
       type="image/svg+xml">
 
-<script defer src="script.js?v=6.6"></script>
+<script defer src="script.js?v=7.3"></script>
+<link rel="stylesheet" href="campaigns.css?v=7.3">
+<script defer src="campaigns.js?v=7.3"></script>
 
 </head>
 
@@ -132,29 +134,7 @@
 
                 </span>
 
-                <div class="feature-tabs" id="featureTabs">
-
-                    <button
-                        data-feature="0"
-                        class="active">
-
-                        Destacados
-
-                    </button>
-
-                    <button data-feature="1">
-
-                        Más vendidos*
-
-                    </button>
-
-                    <button data-feature="2">
-
-                        Promos*
-
-                    </button>
-
-                </div>
+                <div class="feature-tabs" id="featureTabs"><button data-feature="0" class="active">Más vendidos*</button></div>
 
                 <h1 id="heroName">
 
@@ -188,8 +168,7 @@
 
                 <small>
 
-                    *Selecciones y promociones ilustrativas
-                    · sin ventas verificadas
+                    *Selección manual de destacados; ventas aún no verificadas.
 
                 </small>
 
@@ -260,28 +239,111 @@
 
         <!-- FRANJA ANIMADA -->
 
-        <div class="marquee">
+        <section id="km73Zone" class="km73-zone">
+
+    <div id="km73Best">
+
+        <div class="km73-heading">
 
             <div>
 
-                OWN YOUR ROUTINE ✳
-                HAIR STYLING ✳
-                HAIR CARE ✳
-                SKIN CARE ✳
-                BODY CARE ✳
+                <span class="km73-kicker">
 
-                OWN YOUR ROUTINE ✳
-                HAIR STYLING ✳
-                HAIR CARE ✳
-                SKIN CARE ✳
-                BODY CARE ✳
+                    KOREMEN / THE BEST EDIT
+
+                </span>
+
+                <h2>
+
+                    LOS MÁS <em>VENDIDOS.</em>
+
+                </h2>
 
             </div>
 
+            <p>Explora la selección destacada en 3D.</p>
+
         </div>
 
+        <div id="km73Grid" class="km73-grid"></div>
 
-        <!-- CATEGORÍAS -->
+        <small class="km73-note">
+
+            Selección manual · sin ranking de ventas verificado.
+
+        </small>
+
+    </div>
+
+
+    <section
+        id="km73Offers"
+        class="km73-offers"
+        hidden>
+
+        <div class="km73-heading">
+
+            <h2>PROMOCIONES <em>ACTIVAS.</em></h2>
+
+        </div>
+
+        <div
+            id="km73Coupons"
+            class="km73-coupon-grid">
+        </div>
+
+    </section>
+
+
+    <section
+        id="km73Drop"
+        class="km73-drop"
+        hidden>
+
+        <span class="km73-kicker">
+
+            PROXIMO DROP / KOREMEN
+
+        </span>
+
+        <h2 id="km73DropTitle"></h2>
+
+        <div
+            id="km73Clock"
+            class="km73-clock">
+        </div>
+
+        <p id="km73DropStatus"></p>
+
+        <a
+            id="km73DropOffers"
+            href="#km73Offers"
+            hidden>
+
+            Ver promoción activa ↗
+
+        </a>
+
+    </section>
+
+</section>
+
+
+<a
+    id="km73Float"
+    class="km73-float"
+    href="#km73Drop"
+    hidden>
+
+    <span>PRÓXIMO<br>DROP</span>
+
+    <strong id="km73FloatTime"></strong>
+
+    <small>VER CAMPAÑA ↗</small>
+
+</a>
+
+<!-- CATEGORÍAS -->
 
         <section class="section categories">
 
@@ -822,9 +884,7 @@
 
     <div class="km-coupon">
 
-        <label for="kmCouponInput">
-            Canjear cupón
-        </label>
+        <label for="kmCouponInput">Canjear cupón</label><small id="km73Availability">No hay cupones disponibles.</small>
 
         <div class="km-coupon-row">
 
@@ -1305,3 +1365,4 @@
 </body>
 
 </html>
+

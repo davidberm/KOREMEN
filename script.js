@@ -382,13 +382,68 @@ const products = [
    ESTADOS GENERALES
 ========================================= */
 
+for (const id of [9,15,20,23]) {
+
+    delete products[id];
+
+}
+
+products[24] = {
+
+    id:24,
+
+    name:'Toothpaste',
+
+    es:'Pasta dental',
+
+    cat:3,
+
+    price:12.90,
+
+    size:'100 G',
+
+    shape:'tube',
+
+    word:'DENTAL',
+
+    theme:'#7553a4',
+
+    desc:'Cuidado e higiene bucal.'
+
+};
+
+products[25] = {
+
+    id:25,
+
+    name:'Under Eyes Elixir',
+
+    es:'Elixir para el contorno de ojos',
+
+    cat:2,
+
+    price:24.90,
+
+    size:'30 ML',
+
+    shape:'dropper',
+
+    word:'UNDER EYES',
+
+    theme:'#59417a',
+
+    desc:'Un complemento para el cuidado del contorno de ojos.'
+
+};
+
+
 const selections = [
 
-    [0, 2, 8, 12, 13, 16],
+    [0,1,2,3],
 
-    [2, 1, 8, 10, 17, 0],
+    [0,1,2,3],
 
-    [0, 1, 4, 7, 11, 16]
+    [0,1,2,3]
 
 ];
 
@@ -1394,7 +1449,7 @@ function renderCategories() {
 
             const p = products.find(
 
-                p => p.cat === i
+                p => p?.cat === i
 
             );
 
@@ -3708,13 +3763,13 @@ if (
 
                     tube ? .51 :
 
-                    short ? .39 : .5;
+                    short ? (p.id === 25 ? .30 : .39) : .5;
 
                 const h =
 
                     jar ? .86 :
 
-                    short ? 1.55 : 2.12;
+                    short ? (p.id === 25 ? 1.38 : 1.55) : 2.12;
 
 
                 /* MATERIALES */
@@ -4078,7 +4133,23 @@ if (
                 );
 
 
-                /* CENTRAR PRODUCTO */
+                if (p.id === 24) {
+
+    add(
+
+        new T.BoxGeometry(r*1.7,.09,.25),
+
+        mat,
+
+        h/2
+
+    );
+
+    g.scale.z = .58;
+
+}
+
+// Centrar producto
 
                 const bounds = new T.Box3()
 
@@ -4376,7 +4447,103 @@ if (
            BUCLE DE ANIMACIÓN PERMANENTE
         ===================================== */
 
-        let last = performance.now();
+        const kmStudios = new Map();
+
+
+function kmAttachStudios() {
+
+    for (const [canvas, studio] of kmStudios) {
+
+        if (!canvas.isConnected) {
+
+            studio.resizeObserver?.disconnect();
+
+            studio.viewObserver?.disconnect();
+
+            studio.dispose();
+
+            studio.renderer.dispose();
+
+            studio.renderer.forceContextLoss();
+
+            kmStudios.delete(canvas);
+
+        }
+
+    }
+
+
+    document.querySelectorAll(
+        'canvas[data-km-model]'
+    ).forEach(canvas => {
+
+        if (
+            kmStudios.has(canvas) ||
+            canvas.dataset.failed
+        ) return;
+
+
+        const p = products[
+            Number(canvas.dataset.kmModel)
+        ];
+
+        if (!p) return;
+
+
+        let studio;
+
+
+        try {
+
+            studio = new Studio(canvas);
+
+            studio.renderer.setPixelRatio(1);
+
+            studio.set(p);
+
+            studio.update(0,0);
+
+            kmStudios.set(canvas,studio);
+
+            canvas.closest('.km73-art')
+                .classList.add('has-3d');
+
+        } catch (error) {
+
+            canvas.dataset.failed = '1';
+
+            if (studio) {
+
+                studio.resizeObserver?.disconnect();
+
+                studio.viewObserver?.disconnect();
+
+                studio.dispose();
+
+                studio.renderer.dispose();
+
+                studio.renderer.forceContextLoss();
+
+            }
+
+        }
+
+    });
+
+}
+
+
+document.addEventListener(
+    'km73cards',
+    kmAttachStudios
+);
+
+kmAttachStudios();
+
+
+let last = performance.now();
+
+let kmLastCards = last;
 
 
         function frame(now) {
@@ -4401,13 +4568,30 @@ if (
 
             );
 
-            detail3D?.update(
+            detail3D?.update(now / 1000, dt);
 
-                now / 1000,
+if (now - kmLastCards >= 33) {
 
-                dt
+    const cardDt = Math.min(
+        (now-kmLastCards)/1000,
+        .08
+    );
 
-            );
+    kmLastCards = now;
+
+    for (const studio of kmStudios.values()) {
+
+        studio.update(
+
+            reduced ? 0 : now/1000,
+
+            reduced ? 0 : cardDt
+
+        );
+
+    }
+
+}
 
         }
 
@@ -4435,3 +4619,4 @@ if (
     }
 
 })();
+
