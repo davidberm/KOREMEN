@@ -291,16 +291,28 @@
         );
 
 
-        byId('km73Availability').textContent=
+        
+        const canRedeem =
+            list.length > 0 ||
+            config.can_redeem === true;
+
+        byId('km73CouponEntry').hidden = !canRedeem;
+
+        byId('km73Availability').textContent =
 
             list.length
 
-                ? 'Hay promociones disponibles.'
+                ? 'Tienes '+list.length+
+                    ' promocion(es) disponible(s).'
 
-                : 'No hay cupones disponibles.';
+                : canRedeem
 
+                    ? 'Ingresa tu codigo de descuento.'
 
-        byId('km73Offers').hidden=!list.length;
+                    : 'No hay cupones disponibles.';
+
+        byId('km73Offers').hidden = !list.length;
+    
 
 
         const key=JSON.stringify(list);
@@ -582,10 +594,9 @@
             byId('km73FloatTime').textContent=
 
                 values[0]+'D '+
-
-                String(values[1]).padStart(2,'0')+'H '+
-
-                String(values[2]).padStart(2,'0')+'M';
+    String(values[1]).padStart(2,'0')+'H\n'+
+    String(values[2]).padStart(2,'0')+'M '+
+    String(values[3]).padStart(2,'0')+'S';
 
 
             byId('km73DropStatus').textContent=
@@ -641,6 +652,7 @@
         }catch(e){
 
             config.coupons=[];
+            config.can_redeem=false;
 
             config.drop=null;
 

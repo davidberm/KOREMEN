@@ -4583,9 +4583,7 @@ if (now - kmLastCards >= 33) {
 
         studio.update(
 
-            reduced ? 0 : now/1000,
-
-            reduced ? 0 : cardDt
+            now / 1000, cardDt
 
         );
 

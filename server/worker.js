@@ -155,7 +155,7 @@ if (url.pathname === "/api/store-settings") {
 
             env,
 
-            "km_coupons?select=code,description,discount_type,discount_value,minimum_purchase,starts_at,expires_at,max_uses,used_count&active=eq.true&public_visible=eq.true",
+            "km_coupons?select=code,description,discount_type,discount_value,minimum_purchase,starts_at,expires_at,max_uses,used_count,public_visible&active=eq.true",
 
             true
 
@@ -217,7 +217,8 @@ if (url.pathname === "/api/store-settings") {
 
         server_time:now,
 
-        coupons:active.map(c=>({
+        can_redeem: active.length > 0,
+        coupons:active.filter(c => c.public_visible === true).map(c=>({
 
             code:c.code,
 
@@ -247,7 +248,7 @@ if (url.pathname === "/api/store-settings") {
                 now >= Date.parse(cfg.drop_at) &&
 
                 active.some(
-                    c=>c.code===cfg.drop_coupon_code
+                    c=>c.public_visible === true && c.code===cfg.drop_coupon_code
                 )
 
         } : null

@@ -503,3 +503,272 @@
     display:none!important;
 
 }
+
+
+/* KOREMEN V7.3.1 FX */
+
+#km73CouponEntry[hidden] {
+    display:none !important;
+}
+
+#km73Availability {
+    display:block;
+    padding:13px 14px;
+    border-radius:10px;
+    background:rgba(172,125,255,.07);
+    border:1px solid rgba(172,125,255,.20);
+    color:#cbb9e9;
+    font-size:13px;
+}
+
+#km73CouponStatus:empty,
+#kmCouponStatus:empty {
+    display:none;
+}
+
+.km73-zone {
+    background:
+        radial-gradient(
+            ellipse at 20% 10%,
+            #4c2469,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 90% 65%,
+            #3a1d65,
+            transparent 60%
+        ),
+        #100a1c;
+    box-shadow:
+        inset 0 0 70px #9e53f01c;
+}
+
+.km73-heading h2 em {
+    color:#c6a1ff;
+    animation:km731Title 4s ease-in-out infinite;
+}
+
+.km73-card {
+    border-color:#b486f17a;
+    background:
+        radial-gradient(
+            circle at var(--mx,50%) var(--my,30%),
+            #ae75fa65,
+            transparent 60%
+        ),
+        linear-gradient(
+            150deg,
+            #392451,
+            #1b1030 75%
+        );
+    box-shadow:
+        inset 0 0 28px #ac6cff20,
+        0 7px 22px #0005;
+}
+
+html.km-motion .km73-card::before {
+    opacity:.85;
+    animation:km73Orbit 7s linear infinite !important;
+    animation-play-state:running !important;
+}
+
+.km73-card::after {
+    content:"";
+    position:absolute;
+    top:-40%;
+    left:-80%;
+    width:35%;
+    height:185%;
+    transform:rotate(25deg);
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #d8b5ff38,
+        transparent
+    );
+    pointer-events:none;
+    z-index:2;
+    animation:km731Shine 6s ease-in-out infinite;
+    animation-delay:var(--delay,0s);
+}
+
+html.km-motion .km73-halo {
+    background:radial-gradient(
+        circle,
+        #c180ff,
+        #7650c35c 40%,
+        transparent 75%
+    );
+    filter:blur(25px);
+    animation:km73Glow 2.8s ease-in-out infinite alternate !important;
+    animation-play-state:running !important;
+}
+
+.km73-art::after {
+    border:1px solid #deb0ffaa;
+    box-shadow:
+        0 0 15px #bd7dffad,
+        inset 0 0 15px #b66dfd55;
+    animation:km731Platform 3.4s ease-in-out infinite;
+}
+
+html.km-motion .km73-fallback {
+    animation:km73Float 3.4s ease-in-out infinite !important;
+    animation-play-state:running !important;
+}
+
+.km73-tag {
+    background:#6539a5;
+    border-color:#d5aaff9c;
+    box-shadow:0 0 18px #bd7bff55;
+}
+
+.km73-card:hover,
+.km73-card:focus-visible {
+    transform:translateY(-8px) scale(1.025);
+    border-color:#e5b9ff;
+    box-shadow:
+        0 12px 35px #0007,
+        0 0 35px #b977ff85;
+}
+
+.km73-price {
+    color:#e5c5ff;
+    text-shadow:0 0 18px #ac6eff68;
+}
+
+/* PROMOCIONES */
+
+.km73-offers {
+    background:
+        radial-gradient(
+            ellipse at 20% 0%,
+            #7036a966,
+            transparent 70%
+        ),
+        #211332;
+    border-color:#d09aff88;
+    box-shadow:0 0 35px #ad63ff35;
+}
+
+.km73-coupon {
+    border-color:#c690ff;
+    background:
+        linear-gradient(
+            145deg,
+            #502674,
+            #20122f
+        );
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 0 26px #9f59f23b;
+}
+
+.km73-off {
+    color:#e9caff;
+    text-shadow:0 0 25px #b369ff;
+}
+
+/* PROXIMO DROP */
+
+.km73-drop {
+    border-color:#c08cff;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #66339488,
+            transparent 70%
+        ),
+        #1c102b;
+    box-shadow:
+        0 0 45px #9e4bff3d,
+        inset 0 0 35px #a366ff20;
+}
+
+.km73-unit {
+    border-color:#bd8bff;
+    box-shadow:
+        0 0 15px #ad61ff35,
+        inset 0 0 20px #aa6dff20;
+}
+
+.km73-float {
+    position:fixed !important;
+    bottom:24px;
+    right:20px;
+    z-index:29;
+    opacity:.72;
+    background:#49246acd;
+    box-shadow:
+        0 0 30px #b46bff7d;
+    animation:km73Float 4s ease-in-out infinite !important;
+    animation-play-state:running !important;
+}
+
+.km73-float::before {
+    border-top-color:#efd0ff;
+    border-right-color:#b878ff;
+    box-shadow:0 0 14px #b77fff65;
+    animation:km73Orbit 3.2s linear infinite !important;
+}
+
+#km73FloatTime {
+    white-space:pre-line;
+    line-height:1.3;
+    font-variant-numeric:tabular-nums;
+}
+
+/* No estorbar durante el checkout */
+
+body:has(#checkoutModal[open]) #km73Float {
+    visibility:hidden !important;
+    opacity:0 !important;
+    pointer-events:none !important;
+}
+
+@keyframes km731Title {
+    0%,100% {
+        text-shadow:0 0 20px #8c4dff60;
+    }
+    50% {
+        text-shadow:
+            0 0 24px #b875ff,
+            0 0 55px #984aff70;
+    }
+}
+
+@keyframes km731Shine {
+    0%,35% {
+        left:-80%;
+        opacity:0;
+    }
+    45% {
+        opacity:.9;
+    }
+    70%,100% {
+        left:160%;
+        opacity:0;
+    }
+}
+
+@keyframes km731Platform {
+    0%,100% {
+        opacity:.55;
+        transform:scale(.95);
+    }
+    50% {
+        opacity:1;
+        transform:scale(1.06);
+    }
+}
+
+@media(max-width:480px) {
+    .km73-float {
+        width:110px;
+        height:110px;
+        right:13px;
+        bottom:16px;
+        opacity:.65;
+    }
+}
+
