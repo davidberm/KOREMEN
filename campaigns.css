@@ -106,7 +106,7 @@
 .km73-card::before {
     content:"";
     position:absolute;
-    inset:-40%;
+    inset:-100%;
     z-index:-1;
     background:conic-gradient(
         from 0deg,
