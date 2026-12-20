@@ -1220,3 +1220,136 @@ body:has(#checkoutModal[open]) #km73Float {
         drop-shadow(14px 25px 18px #0008);
 
 }
+
+/* KOREMEN SHIPPING EXPERIENCE V7.7 */
+
+.km-delivery-quote[hidden] {
+
+    display:none !important;
+
+}
+
+.km-delivery-quote {
+
+    position:relative;
+
+    overflow:hidden;
+
+    margin:24px 0;
+
+    padding:22px;
+
+    border:1px solid #b88aff66;
+
+    border-radius:16px;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 85% 10%,
+
+            #65368d66,
+
+            transparent 65%
+
+        ),
+
+        #170e25;
+
+    box-shadow:
+
+        0 0 25px #9151e522,
+
+        inset 0 0 25px #9151e515;
+
+    animation:kmDeliveryEnter .45s ease both;
+
+}
+
+.km-delivery-line,
+.km-delivery-total {
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px 0;
+
+    border-bottom:1px solid #c29cff25;
+
+}
+
+.km-delivery-total {
+
+    margin-top:10px;
+
+    font-size:22px;
+
+    color:#d7b1ff;
+
+    text-shadow:0 0 15px #a765ee55;
+
+}
+
+#kmDeliveryStatus {
+
+    color:#c7afd9;
+
+    font-size:13px;
+
+    line-height:1.6;
+
+    margin-top:16px;
+
+}
+
+#kmDeliveryCalculate {
+
+    width:100%;
+
+    min-height:48px;
+
+    box-shadow:0 0 20px #a875ed44;
+
+}
+
+#kmDeliveryCalculate:hover:not(:disabled) {
+
+    box-shadow:0 0 30px #b87dff88;
+
+}
+
+@keyframes kmDeliveryEnter {
+
+    from {
+
+        transform:translateY(12px);
+
+        opacity:0;
+
+    }
+
+    to {
+
+        transform:translateY(0);
+
+        opacity:1;
+
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .km-delivery-quote {
+
+        animation:none;
+
+    }
+
+}

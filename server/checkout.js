@@ -482,6 +482,112 @@ const netCents = subtotalCents - discountCents;
         );
 
 
+        /* KOREMEN SHIPPING V7.7 */
+
+        let shippingCents = shippingFree ? 0 : null;
+
+        let shippingStatus = shippingFree
+            ? "FREE"
+            : "PENDING_QUOTE";
+
+        let estimatedDays = null;
+
+        if (body.destination != null) {
+
+            const province = String(
+                body.destination.province ?? ""
+            ).trim();
+
+            const city = String(
+                body.destination.city ?? ""
+            ).trim();
+
+            const validLocation =
+                /^[\p{L}\p{M}\d .'-]{2,100}$/u;
+
+            if (
+                !validLocation.test(province) ||
+                !validLocation.test(city)
+            ) {
+
+                return reply({
+
+                    success: false,
+
+                    error: "Destino invalido"
+
+                }, 400);
+
+            }
+
+            const params = new URLSearchParams({
+
+                select:
+                    "shipping_cost,estimated_days_min,estimated_days_max",
+
+                country: "eq.EC",
+
+                active: "eq.true",
+
+                shipping_company: "eq.Servientrega",
+
+                province: "ilike." + province,
+
+                city: "ilike." + city,
+
+                limit: "2"
+
+            });
+
+            const rates = await database(
+
+                env,
+
+                "km_shipping_rates?" + params.toString()
+
+            );
+
+            if (rates.length === 1) {
+
+                const rate = rates[0];
+
+                const amount = Math.round(
+                    Number(rate.shipping_cost) * 100
+                );
+
+                if (
+                    !Number.isSafeInteger(amount) ||
+                    amount < 0
+                ) {
+
+                    throw Error("INVALID_SHIPPING_RATE");
+
+                }
+
+                if (!shippingFree) {
+
+                    shippingCents = amount;
+
+                    shippingStatus = "QUOTED";
+
+                }
+
+                estimatedDays = {
+
+                    min: rate.estimated_days_min,
+
+                    max: rate.estimated_days_max
+
+                };
+
+            } else if (!shippingFree) {
+
+                shippingStatus = "PENDING_QUOTE";
+
+            }
+
+        }
+
         /* RESPUESTA FINAL */
 
         return reply({
@@ -520,13 +626,19 @@ free_shipping_enabled:
                 shippingRemaining / 100,
 
             shipping_cost:
-                shippingFree ? 0 : null,
+                shippingCents === null ? null : shippingCents / 100,
 
             shipping_status:
-                shippingFree ? "FREE" : "PENDING_QUOTE",
+                shippingStatus,
+
+            estimated_days: estimatedDays,
 
             total:
-                shippingFree ? netCents / 100 : null,
+                shippingCents === null
+
+                    ? null
+
+                    : (netCents + shippingCents) / 100,
 
             stock_available: stockAvailable,
 

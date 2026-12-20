@@ -2809,47 +2809,349 @@ $('checkoutModal').addEventListener('close', () => {
 
 
 /* DATOS DE ENVÍO */
-$('shippingForm').onsubmit = e => {
 
-    e.preventDefault();
+/* KOREMEN SHIPPING EXPERIENCE V7.7 */
+
+let kmDeliveryVersion = 0;
+
+
+function kmResetDelivery() {
+
+    kmDeliveryVersion++;
+
+    $('kmDeliveryQuote').hidden = true;
+
+    $('kmDeliveryStatus').textContent = "";
+
+    $('kmDeliveryCalculate').disabled = false;
+
+    $('kmDeliveryCalculate').textContent =
+        "Calcular envio y total";
+
+    $('stepbar').innerHTML =
+
+        '<span class="active">1. Datos</span>' +
+
+        '<span>2. Cotizacion</span>' +
+
+        '<span>3. Pago</span>';
+
+}
+
+
+async function kmCalculateDelivery() {
 
     if (!kmCheckoutQuote) return;
 
-    order = {
+    const form = $('shippingForm');
 
-        shipping: Object.fromEntries(
+    const province = form.elements.province.value.trim();
 
-            new FormData(e.target)
+    const city = form.elements.city.value.trim();
 
-        ),
 
-        items: kmCheckoutQuote.items.map(item => ({
+    if (!province || !city) {
 
-            name: item.name,
+        $('kmDeliveryQuote').hidden = false;
 
-            qty: item.quantity,
+        $('kmDeliveryStatus').textContent =
 
-            price: item.unit_price
+            "Selecciona la provincia y ciudad de destino.";
 
-        })),
+        return;
 
-        subtotal: kmCheckoutQuote.subtotal,
+    }
 
-        discount: kmCheckoutQuote.discount,
 
-        coupon: kmCheckoutQuote.coupon?.code || null,
+    kmResetDelivery();
 
-        shippingCost: kmCheckoutQuote.shipping_cost,
+    const version = kmDeliveryVersion;
 
-        total: kmCheckoutQuote.total,
+    const button = $('kmDeliveryCalculate');
 
-        quote: kmCheckoutQuote
+    button.disabled = true;
 
-    };
+    button.textContent = "Calculando...";
 
-    step(2);
+
+    try {
+
+        const response = await fetch(
+
+            "/api/checkout/quote",
+
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    cart: kmCheckoutQuote.items.map(
+
+                        item => ({
+
+                            product_id:
+                                String(item.product_id),
+
+                            quantity:
+                                Number(item.quantity)
+
+                        })
+
+                    ),
+
+                    coupon:
+                        kmCheckoutQuote.coupon?.code || null,
+
+                    destination: {
+
+                        province,
+
+                        city
+
+                    }
+
+                })
+
+            }
+
+        );
+
+
+        const quote = await response.json();
+
+
+        if (version !== kmDeliveryVersion) return;
+
+
+        if (!response.ok || !quote.success) {
+
+            throw Error(
+
+                quote.error ||
+
+                "No se pudo calcular el envio."
+
+            );
+
+        }
+
+
+        $('kmDeliverySubtotal').textContent =
+            money(quote.subtotal);
+
+        $('kmDeliveryDiscount').textContent =
+            money(quote.discount);
+
+        $('kmDeliveryCost').textContent =
+
+            quote.free_shipping
+
+                ? "GRATIS"
+
+                : quote.shipping_cost === null
+
+                    ? "Por cotizar"
+
+                    : money(quote.shipping_cost);
+
+
+        $('kmDeliveryTotal').textContent =
+
+            quote.total === null
+
+                ? "Por confirmar"
+
+                : money(quote.total);
+
+
+        $('kmDeliveryQuote').hidden = false;
+
+
+        if (!quote.stock_available) {
+
+            $('kmDeliveryStatus').textContent =
+
+                "No hay stock suficiente para continuar.";
+
+        } else if (quote.total === null) {
+
+            $('kmDeliveryStatus').textContent =
+
+                "Todavia no hay una tarifa configurada para este destino.";
+
+        } else {
+
+            let message =
+
+                "Cotizacion disponible. Los pagos se habilitaran proximamente.";
+
+            if (quote.estimated_days) {
+
+                message +=
+
+                    " Entrega estimada: " +
+
+                    quote.estimated_days.min +
+
+                    " a " +
+
+                    quote.estimated_days.max +
+
+                    " dias.";
+
+            }
+
+            if (quote.coupon?.message) {
+
+                message += " " + quote.coupon.message;
+
+            }
+
+            $('kmDeliveryStatus').textContent = message;
+
+        }
+
+
+        $('stepbar').innerHTML =
+
+            '<span class="active">1. Datos</span>' +
+
+            '<span class="active">2. Cotizacion</span>' +
+
+            '<span>3. Pago</span>';
+
+
+    } catch (error) {
+
+        if (version !== kmDeliveryVersion) return;
+
+        $('kmDeliveryQuote').hidden = false;
+
+        $('kmDeliveryStatus').textContent =
+
+            error.message ||
+
+            "No se pudo obtener la cotizacion.";
+
+    } finally {
+
+        if (version === kmDeliveryVersion) {
+
+            button.disabled = false;
+
+            button.textContent =
+                "Volver a calcular";
+
+        }
+
+    }
+
+}
+
+
+$('shippingForm').onsubmit = event => {
+
+    event.preventDefault();
+
+    kmCalculateDelivery();
 
 };
+
+
+$('kmDeliveryCalculate').onclick =
+    kmCalculateDelivery;
+
+
+$('shippingForm').addEventListener(
+
+    "input",
+
+    event => {
+
+        if (
+
+            event.target.name === "province" ||
+
+            event.target.name === "city"
+
+        ) {
+
+            kmResetDelivery();
+
+        }
+
+    }
+
+);
+
+
+$('checkout').addEventListener(
+
+    "click",
+
+    async () => {
+
+        if (!$('checkoutModal').open) return;
+
+        kmResetDelivery();
+
+        try {
+
+            const response = await fetch(
+
+                "/api/orders/config",
+
+                { cache: "no-store" }
+
+            );
+
+            const config = await response.json();
+
+            if (
+
+                response.ok &&
+
+                config.success &&
+
+                $('checkoutModal').open
+
+            ) {
+
+                $('shippingForm').elements.origin.value =
+
+                    config.dispatch_city ||
+
+                    "Por confirmar";
+
+            }
+
+        } catch {
+
+            $('shippingForm').elements.origin.value =
+
+                "Por confirmar";
+
+        }
+
+    }
+
+);
+
+
+$('checkoutModal').addEventListener(
+
+    "close",
+
+    kmResetDelivery
+
+);
 
 /* BANCO */
 

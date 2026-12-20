@@ -18,8 +18,8 @@
       href="assets/icon.svg"
       type="image/svg+xml">
 
-<script defer src="script.js?v=7.4.3"></script>
-<link rel="stylesheet" href="campaigns.css?v=7.4.3">
+<script defer src="script.js?v=7.7"></script>
+<link rel="stylesheet" href="campaigns.css?v=7.7">
 <script defer src="campaigns.js?v=7.4.3"></script>
 
 </head>
@@ -1072,7 +1072,7 @@
                     Ciudad de origen (despacho)
 
                     <input
-                        name="origin"
+                        name="origin" readonly
                         value="Por confirmar"
                         required
                     >
@@ -1125,11 +1125,61 @@
 
             </div>
 
-            <button class="primary">
+            
+<div id="kmDeliveryQuote" class="km-delivery-quote" hidden>
 
-                Continuar al pago ↗
+    <span class="eyebrow">KOREMEN / SHIPPING</span>
 
-            </button>
+    <h3>Resumen de tu compra</h3>
+
+    <div class="km-delivery-line">
+
+        <span>Subtotal</span>
+
+        <strong id="kmDeliverySubtotal">$0.00</strong>
+
+    </div>
+
+    <div class="km-delivery-line">
+
+        <span>Descuento</span>
+
+        <strong id="kmDeliveryDiscount">$0.00</strong>
+
+    </div>
+
+    <div class="km-delivery-line">
+
+        <span>Envio Servientrega</span>
+
+        <strong id="kmDeliveryCost">Por cotizar</strong>
+
+    </div>
+
+    <div class="km-delivery-total">
+
+        <span>Total</span>
+
+        <strong id="kmDeliveryTotal">—</strong>
+
+    </div>
+
+    <p id="kmDeliveryStatus" role="status"></p>
+
+</div>
+
+<button
+
+    id="kmDeliveryCalculate"
+
+    type="button"
+
+    class="primary">
+
+    Calcular envio y total
+
+</button>
+
 
         </form>
 
