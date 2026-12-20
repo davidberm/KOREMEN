@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#100c18">
+
+<title>KOREMEN | Sigue tu pedido</title>
+
+<link rel="icon" href="assets/icon.svg">
+
+<link rel="stylesheet" href="tracking.css">
+
+<script defer src="tracking.js"></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="./">
+
+        <img src="assets/logo.png"
+             alt="KOREMEN">
+
+    </a>
+
+    <a class="back" href="./">
+
+        Volver a la tienda
+
+    </a>
+
+</header>
+
+<main>
+
+    <section class="tracking-container">
+
+        <span class="eyebrow">
+
+            KOREMEN / ORDER TRACKING
+
+        </span>
+
+        <h1>Sigue tu <em>pedido.</em></h1>
+
+        <p class="intro">
+
+            Consulta el estado de tu compra
+            utilizando tu codigo y clave de seguimiento.
+
+        </p>
+
+        <form id="trackingForm" method="post">
+
+            <label for="orderCode">
+
+                Codigo del pedido
+
+            </label>
+
+            <input
+
+                id="orderCode"
+
+                type="text"
+
+                autocomplete="off"
+
+                maxlength="35"
+
+                required
+
+                placeholder="KM-..."
+
+            >
+
+            <label for="accessToken">
+
+                Clave privada de seguimiento
+
+            </label>
+
+            <input
+
+                id="accessToken"
+
+                type="password"
+
+                autocomplete="off"
+
+                maxlength="64"
+
+                required
+
+                placeholder="Tu clave de seguimiento"
+
+            >
+
+            <button id="trackButton" type="submit">
+
+                Consultar pedido
+
+            </button>
+
+        </form>
+
+        <p id="trackMessage"
+           role="status"></p>
+
+        <section id="trackingResult" hidden>
+
+            <div class="result-heading">
+
+                <div>
+
+                    <span class="eyebrow">PEDIDO</span>
+
+                    <h2 id="resultCode"></h2>
+
+                </div>
+
+                <strong id="resultStatus"></strong>
+
+            </div>
+
+            <div id="trackingTimeline"></div>
+
+            <div class="details">
+
+                <div>
+
+                    <span>Transportadora</span>
+
+                    <strong id="resultCarrier"></strong>
+
+                </div>
+
+                <div>
+
+                    <span>Numero de guia</span>
+
+                    <strong id="resultGuide"></strong>
+
+                </div>
+
+                <div>
+
+                    <span>Total</span>
+
+                    <strong id="resultTotal"></strong>
+
+                </div>
+
+                <div>
+
+                    <span>Ultima actualizacion</span>
+
+                    <strong id="resultUpdated"></strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+
+    DEFINE TU ESENCIA. DOMINA TU RUTINA.
+
+</footer>
+
+</body>
+
+</html>

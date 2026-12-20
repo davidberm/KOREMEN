@@ -194,6 +194,178 @@ export async function handleOrders(request, env) {
         }
 
 
+        /* KOREMEN TRACKING V7.8 */
+
+        if (url.pathname === "/api/orders/track") {
+
+            if (request.method !== "POST") {
+
+                return response({
+
+                    success: false,
+
+                    error: "Metodo no permitido"
+
+                }, 405);
+
+            }
+
+
+            if (!request.headers.get("Content-Type")
+
+                ?.startsWith("application/json")) {
+
+                return response({
+
+                    success: false,
+
+                    error: "Formato invalido"
+
+                }, 415);
+
+            }
+
+
+            let body;
+
+            try {
+
+                body = await readBody(request);
+
+            } catch {
+
+                return response({
+
+                    success: false,
+
+                    error: "Solicitud invalida"
+
+                }, 400);
+
+            }
+
+
+            const code = String(
+
+                body?.order_code || ""
+
+            ).trim().toUpperCase();
+
+
+            const token = String(
+
+                body?.access_token || ""
+
+            ).trim();
+
+
+            if (
+
+                !/^KM-[A-F0-9]{32}$/.test(code)
+
+                ||
+
+                !/^[a-f0-9]{64}$/i.test(token)
+
+            ) {
+
+                return response({
+
+                    success: false,
+
+                    error: "Revisa tu codigo y clave de seguimiento."
+
+                }, 400);
+
+            }
+
+
+            const tokenHash = await hashToken(token);
+
+
+            const params = new URLSearchParams({
+
+                select:
+
+                    "order_code,status,total,created_at," +
+
+                    "updated_at,reservation_expires_at," +
+
+                    "shipping_company,tracking_number",
+
+                order_code: "eq." + code,
+
+                access_token_hash: "eq." + tokenHash,
+
+                limit: "1"
+
+            });
+
+
+            const db = await database(
+
+                env,
+
+                "km_orders?" + params.toString()
+
+            );
+
+
+            if (!db.ok) {
+
+                throw Error("TRACKING_DATABASE_ERROR");
+
+            }
+
+
+            const rows = await db.json();
+
+            const order = rows[0];
+
+
+            if (!order) {
+
+                return response({
+
+                    success: false,
+
+                    error: "Pedido no encontrado o credenciales incorrectas."
+
+                }, 404);
+
+            }
+
+
+            return response({
+
+                success: true,
+
+                order: {
+
+                    code: order.order_code,
+
+                    status: order.status,
+
+                    total: order.total,
+
+                    created_at: order.created_at,
+
+                    updated_at: order.updated_at,
+
+                    expires_at: order.reservation_expires_at,
+
+                    carrier: order.shipping_company,
+
+                    tracking_number:
+                        order.tracking_number
+
+                }
+
+            });
+
+        }
+
+
         /* CREAR PEDIDO */
 
         if (url.pathname === "/api/orders/create") {
