@@ -1,3 +1,4 @@
+import { handleAdmin } from "./admin.js";
 import { handleSelections } from "./selections.js";
 import { handleCheckout } from "./checkout.js";
 import { handleOrders } from "./orders.js";
@@ -40,6 +41,8 @@ export default {
     async fetch(request, env) {
 
         const url = new URL(request.url);
+
+        if (url.pathname.startsWith("/api/admin/")) { return handleAdmin(request, env); }
         if (url.pathname.startsWith("/api/orders/")) {
 
     return handleOrders(request, env);

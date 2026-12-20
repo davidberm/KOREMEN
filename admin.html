@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+    <title>KOREMEN | Administración</title>
+
+    <link rel="icon" href="assets/icon.svg">
+    <link rel="stylesheet" href="admin.css">
+
+    <script defer src="admin.js"></script>
+</head>
+
+<body>
+
+<div class="ambient"></div>
+
+<section id="loginScreen" class="login-screen">
+
+    <div class="login-card">
+
+        <img src="assets/logo.png" class="logo" alt="KOREMEN">
+
+        <span class="eyebrow">PRIVATE ACCESS</span>
+
+        <h1>Control.<br><em>Sin límites.</em></h1>
+
+        <p>Acceso exclusivo para administradores KOREMEN.</p>
+
+        <form id="loginForm">
+
+            <label for="email">Correo electrónico</label>
+
+            <input id="email"
+                   type="email"
+                   autocomplete="username"
+                   required>
+
+            <label for="password">Contraseña</label>
+
+            <input id="password"
+                   type="password"
+                   autocomplete="current-password"
+                   required>
+
+            <button type="submit" class="primary">
+                Acceder al sistema →
+            </button>
+
+        </form>
+
+        <p id="loginStatus" role="status"></p>
+
+        <a href="./">← Volver a la tienda</a>
+
+    </div>
+
+</section>
+
+<div id="dashboard" class="dashboard" hidden>
+
+    <aside class="sidebar">
+
+        <img src="assets/logo.png" class="logo" alt="KOREMEN">
+
+        <span class="eyebrow">ADMINISTRATION</span>
+
+        <nav>
+
+            <button data-page="overview" class="selected">Inicio</button>
+
+            <button data-page="products">Productos e inventario</button>
+
+            <button data-page="bestsellers">Más vendidos</button>
+
+            <button data-page="coupons">Cupones</button>
+
+            <button data-page="drop">Próximo Drop</button>
+
+            <button data-page="shipping">Envíos</button>
+
+            <button data-page="orders">Pedidos</button>
+
+        </nav>
+
+        <a href="./" target="_blank" rel="noopener">
+            Ver tienda ↗
+        </a>
+
+        <button id="logout" class="danger">
+            Cerrar sesión
+        </button>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <span class="eyebrow">KOREMEN / CONTROL CENTER</span>
+                <h2 id="welcome">Bienvenido.</h2>
+            </div>
+
+            <button id="reload">Actualizar ↻</button>
+
+        </header>
+
+        <div id="message" role="status"></div>
+
+        <div id="content"></div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
