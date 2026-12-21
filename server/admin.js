@@ -361,7 +361,14 @@ export async function handleAdmin(request, env) {
                 marketing: marketing[0] || {},
                 coupons,
                 settings: settings[0] || {},
-                orders
+                orders,
+                shipping_rates: await database(env, "km_shipping_rates", {
+                    select: "country,province,city,shipping_company,shipping_cost,estimated_days_min,estimated_days_max,active",
+                    country: "eq.EC",
+                    shipping_company: "eq.Servientrega",
+                    order: "province.asc,city.asc",
+                    limit: "1000"
+                })
             });
         }
 
@@ -540,6 +547,204 @@ export async function handleAdmin(request, env) {
                     success: true,
                     message: "Cupones desactivados."
                 });
+
+            }
+
+
+            /* KOREMEN V7.9.1 SHIPPING */
+
+            else if (body.action === "shipping_rate") {
+
+                const province = str(body.province, 100);
+                const city = str(body.city, 100);
+
+                const locationPattern =
+                    /^[\p{L}\p{M}\d .'-]{2,100}$/u;
+
+                if (!locationPattern.test(province) ||
+                    !locationPattern.test(city)) {
+
+                    throw new AdminError("Destino invalido.");
+
+                }
+
+                const minimum = number(
+                    body.days_min, 1, 90, true
+                );
+
+                const maximum = number(
+                    body.days_max, minimum, 90, true
+                );
+
+                const values = {
+
+                    shipping_cost: money(body.cost),
+
+                    estimated_days_min: minimum,
+
+                    estimated_days_max: maximum,
+
+                    active: bool(body.active)
+
+                };
+
+                const filters = {
+
+                    country: "eq.EC",
+
+                    shipping_company: "eq.Servientrega",
+
+                    province: `ilike.${province}`,
+
+                    city: `ilike.${city}`
+
+                };
+
+                const existing = await database(
+                    env,
+                    "km_shipping_rates",
+                    {
+                        ...filters,
+                        select: "province,city",
+                        limit: "2"
+                    }
+                );
+
+                if (existing.length > 1) {
+
+                    throw new AdminError(
+                        "Hay tarifas duplicadas. Revisa la configuracion.",
+                        409
+                    );
+
+                }
+
+                if (body.edit === true) {
+
+                    if (existing.length !== 1) {
+
+                        throw new AdminError(
+                            "La tarifa ya no existe.",
+                            409
+                        );
+
+                    }
+
+                    rows = await database(
+                        env,
+                        "km_shipping_rates",
+                        {
+                            country: "eq.EC",
+                            shipping_company: "eq.Servientrega",
+                            province: `eq.${existing[0].province}`,
+                            city: `eq.${existing[0].city}`,
+                            shipping_cost: `eq.${money(body.old_cost)}`,
+                            estimated_days_min: `eq.${number(body.old_min, 1, 90, true)}`,
+                            estimated_days_max: `eq.${number(body.old_max, 1, 90, true)}`,
+                            active: `eq.${bool(body.old_active)}`
+                        },
+                        "PATCH",
+                        values
+                    );
+
+                } else {
+
+                    if (existing.length) {
+
+                        throw new AdminError(
+                            "La tarifa ya existe. Editala desde el listado.",
+                            409
+                        );
+
+                    }
+
+                    rows = await database(
+                        env,
+                        "km_shipping_rates",
+                        {},
+                        "POST",
+                        {
+                            country: "EC",
+                            province,
+                            city,
+                            shipping_company: "Servientrega",
+                            ...values
+                        }
+                    );
+
+                }
+
+            }
+
+            /* GESTION DE DESPACHO */
+
+            else if (body.action === "fulfillment") {
+
+                const code = str(body.code, 35).toUpperCase();
+
+                if (!/^KM-[A-F0-9]{32}$/.test(code)) {
+
+                    throw new AdminError("Pedido invalido.");
+
+                }
+
+                const allowed = {
+
+                    paid: "preparing",
+
+                    preparing: "shipped",
+
+                    shipped: "delivered"
+
+                };
+
+                const previous = body.previous;
+                const next = body.next;
+
+                if (!Object.hasOwn(allowed, previous) ||
+                    allowed[previous] !== next) {
+
+                    throw new AdminError(
+                        "Cambio de estado no permitido."
+                    );
+
+                }
+
+                const values = {
+
+                    status: next,
+
+                    updated_at: new Date().toISOString()
+
+                };
+
+                if (next === "shipped") {
+
+                    const tracking = str(body.tracking, 80);
+
+                    if (!/^[A-Za-z0-9-]{3,80}$/.test(tracking)) {
+
+                        throw new AdminError(
+                            "Ingresa un numero de guia valido."
+                        );
+
+                    }
+
+                    values.tracking_number = tracking;
+
+                }
+
+                rows = await database(
+                    env,
+                    "km_orders",
+                    {
+                        order_code: `eq.${code}`,
+                        status: `eq.${previous}`,
+                        select: "order_code,status,tracking_number"
+                    },
+                    "PATCH",
+                    values
+                );
 
             }
 

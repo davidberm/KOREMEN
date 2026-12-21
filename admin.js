@@ -835,7 +835,7 @@ function drop() {
    ENVIOS
 ========================================== */
 
-function shipping() {
+function shippingSettings() {
 
     title(
         "Envíos.",
@@ -885,7 +885,7 @@ function shipping() {
    PEDIDOS
 ========================================== */
 
-function orders() {
+function ordersOverview() {
 
     title(
         "Pedidos.",
@@ -1004,5 +1004,294 @@ function render() {
     };
 
     (pages[page] || overview)();
+
+}
+
+/* ==========================================
+   KOREMEN V7.9.1
+   ADMINISTRACION DE ENVIOS
+========================================== */
+
+function shipping() {
+
+    shippingSettings();
+
+    content.append(element(
+        "h2",
+        "Tarifas nacionales."
+    ));
+
+    content.append(element(
+        "p",
+        "Configura exclusivamente tarifas reales de Servientrega."
+    ));
+
+    const create = panel(
+        content,
+        "Nueva tarifa",
+        "La tarifa nueva queda desactivada por defecto."
+    );
+
+    create.classList.add("form-panel");
+
+    shippingRateForm(create, null);
+
+    const rates = grid(content);
+
+    (data.shipping_rates || []).forEach(rate => {
+
+        const card = panel(
+            rates,
+            `${rate.city}, ${rate.province}`
+        );
+
+        card.append(element(
+            "p",
+            rate.active ? "TARIFA ACTIVA" : "TARIFA DESACTIVADA",
+            rate.active ? "stock-ok" : "stock-out"
+        ));
+
+        shippingRateForm(card, rate);
+
+    });
+
+    if (!(data.shipping_rates || []).length) {
+
+        content.append(element(
+            "p",
+            "Todavia no hay tarifas registradas."
+        ));
+
+    }
+
+}
+
+function shippingRateForm(parent, rate) {
+
+    const fields = form(parent);
+
+    const province = input(
+        fields,
+        "Provincia",
+        rate?.province || "",
+        "text",
+        {
+            required: true,
+            maxLength: 100,
+            readOnly: !!rate
+        }
+    );
+
+    const city = input(
+        fields,
+        "Ciudad",
+        rate?.city || "",
+        "text",
+        {
+            required: true,
+            maxLength: 100,
+            readOnly: !!rate
+        }
+    );
+
+    const cost = input(
+        fields,
+        "Costo real de envio USD",
+        rate?.shipping_cost ?? "",
+        "number",
+        {
+            min: 0,
+            step: ".01",
+            required: true
+        }
+    );
+
+    const minimum = input(
+        fields,
+        "Dias minimos de entrega",
+        rate?.estimated_days_min ?? "",
+        "number",
+        {
+            min: 1,
+            max: 90,
+            required: true
+        }
+    );
+
+    const maximum = input(
+        fields,
+        "Dias maximos de entrega",
+        rate?.estimated_days_max ?? "",
+        "number",
+        {
+            min: 1,
+            max: 90,
+            required: true
+        }
+    );
+
+    const active = toggle(
+        fields,
+        "Activar tarifa",
+        rate?.active === true
+    );
+
+    save(fields, () => ({
+
+        action: "shipping_rate",
+
+        edit: !!rate,
+
+        province: province.value.trim(),
+
+        city: city.value.trim(),
+
+        cost: Number(cost.value),
+
+        days_min: Number(minimum.value),
+
+        days_max: Number(maximum.value),
+
+        active: active.checked,
+
+        ...(rate ? {
+
+            old_cost: Number(rate.shipping_cost),
+
+            old_min: Number(rate.estimated_days_min),
+
+            old_max: Number(rate.estimated_days_max),
+
+            old_active: rate.active === true
+
+        } : {})
+
+    }), rate ? "Guardar tarifa" : "Crear tarifa");
+
+}
+
+/* ==========================================
+   GESTION DE PEDIDOS
+========================================== */
+
+function orders() {
+
+    ordersOverview();
+
+    content.append(element(
+        "h2",
+        "Gestion de despachos."
+    ));
+
+    content.append(element(
+        "p",
+        "Solo puedes preparar pedidos cuyo pago ya ha sido confirmado."
+    ));
+
+    const eligible = data.orders.filter(order =>
+        ["paid", "preparing", "shipped"].includes(order.status)
+    );
+
+    if (!eligible.length) {
+
+        panel(
+            content,
+            "No hay despachos pendientes",
+            "Los pedidos pagados apareceran aqui."
+        );
+
+        return;
+
+    }
+
+    const transitions = {
+
+        paid: {
+
+            next: "preparing",
+
+            label: "Comenzar preparacion"
+
+        },
+
+        preparing: {
+
+            next: "shipped",
+
+            label: "Confirmar despacho"
+
+        },
+
+        shipped: {
+
+            next: "delivered",
+
+            label: "Confirmar entrega"
+
+        }
+
+    };
+
+    const list = grid(content);
+
+    eligible.forEach(order => {
+
+        const transition = transitions[order.status];
+
+        const card = panel(
+            list,
+            order.order_code,
+            `${order.city || ""}, ${order.province || ""}`
+        );
+
+        card.append(element(
+            "p",
+            currency(order.total),
+            "metric"
+        ));
+
+        const fields = form(card);
+
+        let tracking = null;
+
+        if (transition.next === "shipped") {
+
+            tracking = input(
+                fields,
+                "Numero de guia Servientrega",
+                order.tracking_number || "",
+                "text",
+                {
+                    required: true,
+                    maxLength: 80
+                }
+            );
+
+        }
+
+        if (order.tracking_number) {
+
+            fields.append(element(
+                "p",
+                `Guia registrada: ${order.tracking_number}`
+            ));
+
+        }
+
+        save(fields, () => ({
+
+            action: "fulfillment",
+
+            code: order.order_code,
+
+            previous: order.status,
+
+            next: transition.next,
+
+            tracking: tracking?.value || ""
+
+        }), transition.label);
+
+    });
 
 }
