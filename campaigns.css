@@ -1355,115 +1355,85 @@ body:has(#checkoutModal[open]) #km73Float {
 }
 
 
+
 /* ==========================================
-   KOREMEN V8.3 - RED ENERGY FEATHER
-   CONSERVA LA CINTA Y SU ILUMINACION
+   KOREMEN V8.2 - STOCK GLOW
+   TEXTO FLOTANTE SIN FORMAS GEOMETRICAS
 ========================================== */
 
-/* Suavizar el corte de la capa al tocar
-   los bordes inferiores y laterales */
-
 .km-stock-layer {
-    -webkit-mask-image:
-        linear-gradient(
-            90deg,
-            #000 0%,
-            #000 78%,
-            transparent 100%
-        ),
-        linear-gradient(
-            180deg,
-            #000 0%,
-            #000 78%,
-            transparent 100%
-        );
-
-    -webkit-mask-composite: source-in;
-
-    mask-image:
-        linear-gradient(
-            90deg,
-            #000 0%,
-            #000 78%,
-            transparent 100%
-        ),
-        linear-gradient(
-            180deg,
-            #000 0%,
-            #000 78%,
-            transparent 100%
-        );
-
-    mask-composite: intersect;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    overflow: visible !important;
 }
-
-/* Categorias: la cinta aparece arriba,
-   por eso el desvanecimiento es superior */
-
-.category-card > .km-stock-layer {
-    -webkit-mask-image:
-        linear-gradient(
-            90deg,
-            #000 0%,
-            #000 78%,
-            transparent 100%
-        ),
-        linear-gradient(
-            180deg,
-            transparent 0%,
-            #000 22%,
-            #000 100%
-        );
-
-    -webkit-mask-composite: source-in;
-
-    mask-image:
-        linear-gradient(
-            90deg,
-            #000 0%,
-            #000 78%,
-            transparent 100%
-        ),
-        linear-gradient(
-            180deg,
-            transparent 0%,
-            #000 22%,
-            #000 100%
-        );
-
-    mask-composite: intersect;
-}
-
-/* Cinta roja: conservar su degradado,
-   eliminar únicamente las líneas de contorno */
 
 .km-stock-ribbon {
-    border-top: none !important;
-    border-bottom: none !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    clip-path: none !important;
 
-    box-shadow:
-        0 0 15px #ff245c99,
-        0 0 30px #ff236377,
-        0 0 45px #ff174f33;
+    padding: 0 !important;
+    border-radius: 0 !important;
 
-    filter:
-        drop-shadow(0 0 5px #ff3159)
-        drop-shadow(0 0 14px #ff174f99);
+    color: #fff !important;
+    font-weight: 900 !important;
+    letter-spacing: .16em !important;
+    white-space: nowrap;
 
-    /* Difuminar el contorno de la propia cinta */
-    -webkit-mask-image:
-        radial-gradient(
-            ellipse at center,
-            #000 42%,
-            rgba(0,0,0,.92) 65%,
-            transparent 100%
-        );
+    text-shadow:
+        0 0 4px #ff3159,
+        0 0 10px #ff174f,
+        0 0 22px #ff174fbb,
+        0 0 38px #ff174f66;
 
-    mask-image:
-        radial-gradient(
-            ellipse at center,
-            #000 42%,
-            rgba(0,0,0,.92) 65%,
-            transparent 100%
-        );
+    animation: kmFloatingStockGlow 2.5s ease-in-out infinite;
+}
+
+/* Eliminar absolutamente las formas decorativas */
+.km-stock-ribbon::before,
+.km-stock-ribbon::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Si el texto tiene un span interno */
+.km-stock-ribbon span {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    text-shadow:
+        0 0 5px #ff3159,
+        0 0 14px #ff174f,
+        0 0 28px #ff174f99;
+}
+
+@keyframes kmFloatingStockGlow {
+    0%, 100% {
+        opacity: .85;
+        text-shadow:
+            0 0 4px #ff3159,
+            0 0 10px #ff174f,
+            0 0 22px #ff174f99;
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow:
+            0 0 7px #ff3159,
+            0 0 17px #ff174f,
+            0 0 34px #ff174fcc,
+            0 0 48px #ff174f66;
+    }
 }
