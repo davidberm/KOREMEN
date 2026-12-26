@@ -1505,3 +1505,85 @@ body:has(#checkoutModal[open]) #km73Float {
     }
 }
 
+
+/* ==========================================
+   KOREMEN V8.2 - STOCK GLOW
+   TEXTO FLOTANTE SIN FORMAS GEOMETRICAS
+========================================== */
+
+.km-stock-layer {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    overflow: visible !important;
+}
+
+.km-stock-ribbon {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+
+    padding: 0 !important;
+    border-radius: 0 !important;
+
+    color: #fff !important;
+    font-weight: 900 !important;
+    letter-spacing: .16em !important;
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 4px #ff3159,
+        0 0 10px #ff174f,
+        0 0 22px #ff174fbb,
+        0 0 38px #ff174f66;
+
+    animation: kmFloatingStockGlow 2.5s ease-in-out infinite;
+}
+
+/* Eliminar absolutamente las formas decorativas */
+.km-stock-ribbon::before,
+.km-stock-ribbon::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Si el texto tiene un span interno */
+.km-stock-ribbon span {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    text-shadow:
+        0 0 5px #ff3159,
+        0 0 14px #ff174f,
+        0 0 28px #ff174f99;
+}
+
+@keyframes kmFloatingStockGlow {
+    0%, 100% {
+        opacity: .85;
+        text-shadow:
+            0 0 4px #ff3159,
+            0 0 10px #ff174f,
+            0 0 22px #ff174f99;
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow:
+            0 0 7px #ff3159,
+            0 0 17px #ff174f,
+            0 0 34px #ff174fcc,
+            0 0 48px #ff174f66;
+    }
+}
