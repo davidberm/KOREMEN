@@ -1354,100 +1354,9 @@ body:has(#checkoutModal[open]) #km73Float {
 
 }
 
-
 /* ==========================================
-   KOREMEN V8.4 - NEON STOCK TEXT
+   KOREMEN V8.5 - RED NEON DIFFUSED STOCK
 ========================================== */
-
-.km-stock-layer {
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 8;
-    pointer-events: none;
-    background: transparent !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-    mask: none !important;
-    -webkit-mask: none !important;
-}
-
-.km-stock-ribbon {
-    position: absolute !important;
-    top: 20px !important;
-    right: 15px !important;
-    bottom: auto !important;
-    left: auto !important;
-
-    width: auto !important;
-    padding: 0 !important;
-
-    color: #fff !important;
-    font-size: 18px !important;
-    font-weight: 800 !important;
-    letter-spacing: 2px !important;
-
-    transform: rotate(45deg) !important;
-
-    background: transparent !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-
-    text-shadow:
-        0 0 3px #fff,
-        0 0 6px #ff003c,
-        0 0 12px #ff003c,
-        0 0 22px #ff003c,
-        0 0 40px rgba(255,0,60,.9);
-
-    animation: kmStockNeon 2.4s ease-in-out infinite;
-}
-
-.km-stock-ribbon::before,
-.km-stock-ribbon::after {
-    display: none !important;
-    content: none !important;
-}
-
-@keyframes kmStockNeon {
-    0%, 100% {
-        opacity: .88;
-        text-shadow:
-            0 0 3px #fff,
-            0 0 6px #ff003c,
-            0 0 12px #ff003c,
-            0 0 22px #ff003c,
-            0 0 40px rgba(255,0,60,.9);
-    }
-
-    50% {
-        opacity: 1;
-        text-shadow:
-            0 0 4px #fff,
-            0 0 8px #ff174f,
-            0 0 18px #ff174f,
-            0 0 30px #ff003c,
-            0 0 48px #ff003c;
-    }
-}
-
-@media (max-width: 600px) {
-    .km-stock-ribbon {
-        font-size: 12px !important;
-        letter-spacing: 1.5px !important;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .km-stock-ribbon {
-        animation: none !important;
-    }
-}
-
-
-/* KOREMEN - SIN STOCK | RED DIFFUSED NEON */
 
 .km-stock-layer {
     position: absolute !important;
@@ -1456,128 +1365,140 @@ body:has(#checkoutModal[open]) #km73Float {
     pointer-events: none !important;
     overflow: visible !important;
     background: transparent !important;
-    border: 0 !important;
-    outline: 0 !important;
+    border: none !important;
+    outline: none !important;
     box-shadow: none !important;
     mask: none !important;
     -webkit-mask: none !important;
 }
 
+/* TEXTO SIN STOCK EN DIAGONAL */
 .km-stock-ribbon {
     position: absolute !important;
-    top: 17px !important;
-    right: 14px !important;
-    left: auto !important;
+    top: 20px !important;
+    right: 15px !important;
     bottom: auto !important;
+    left: auto !important;
 
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
 
-    width: auto !important;
+    width: max-content !important;
     height: auto !important;
-    padding: 9px 16px !important;
+    padding: 8px 15px !important;
 
-    color: #ffffff !important;
-    font-size: 15px !important;
+    color: #fff !important;
+    font-size: 17px !important;
     font-weight: 900 !important;
     letter-spacing: 2px !important;
     line-height: 1 !important;
+
+    transform: rotate(45deg) !important;
+    transform-origin: center !important;
 
     background: transparent !important;
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-    transform: none !important;
 
     text-shadow:
-        0 0 3px #ffffff,
-        0 0 7px #ff003c,
-        0 0 14px #ff003c,
-        0 0 25px #ff003c,
-        0 0 42px rgba(255, 0, 60, 1);
+        0 0 3px #fff,
+        0 0 8px #ff003c,
+        0 0 16px #ff003c,
+        0 0 28px #ff003c,
+        0 0 45px #ff003c,
+        0 0 65px rgba(255, 0, 60, 1) !important;
 
     isolation: isolate !important;
     overflow: visible !important;
 
-    animation: kmStockTextPulse 2.4s ease-in-out infinite;
+    animation: kmStockTextPulse 2s ease-in-out infinite;
 }
 
-/* RECTÁNGULO DE LUZ DIFUMINADA */
+/* RECTÁNGULO DE ILUMINACIÓN ROJA DIFUMINADA */
 .km-stock-ribbon::before {
     content: "" !important;
     position: absolute !important;
     z-index: -1 !important;
 
-    inset: -7px -12px !important;
+    inset: -8px -16px !important;
 
-    background: rgba(255, 0, 55, 0.28) !important;
+    background: rgba(255, 0, 45, 0.42) !important;
 
     border: none !important;
     outline: none !important;
-    border-radius: 4px !important;
+    border-radius: 3px !important;
 
-    filter: blur(14px) !important;
+    filter: blur(19px) !important;
 
     box-shadow:
-        0 0 15px 8px rgba(255, 0, 55, 0.55),
-        0 0 30px 15px rgba(255, 0, 55, 0.38),
-        0 0 48px 22px rgba(255, 0, 55, 0.20) !important;
+        0 0 18px 10px rgba(255, 0, 45, 0.85),
+        0 0 35px 20px rgba(255, 0, 45, 0.70),
+        0 0 55px 30px rgba(255, 0, 45, 0.48),
+        0 0 85px 40px rgba(255, 0, 45, 0.25) !important;
 
-    opacity: 0.85;
-    animation: kmStockAura 2.4s ease-in-out infinite;
+    opacity: 0.95;
+
+    animation: kmStockAura 2s ease-in-out infinite;
 }
 
-/* ELIMINAR CUALQUIER FORMA ANTERIOR */
+/* SIN CONTORNOS NI FORMAS ADICIONALES */
 .km-stock-ribbon::after {
     content: none !important;
     display: none !important;
 }
 
+/* PULSO DE LUZ DEL TEXTO */
 @keyframes kmStockTextPulse {
     0%, 100% {
-        opacity: 0.88;
+        opacity: 0.9;
         text-shadow:
             0 0 3px #fff,
-            0 0 7px #ff003c,
-            0 0 14px #ff003c,
-            0 0 25px #ff003c,
-            0 0 42px rgba(255, 0, 60, 1);
+            0 0 8px #ff003c,
+            0 0 16px #ff003c,
+            0 0 28px #ff003c,
+            0 0 45px #ff003c,
+            0 0 65px rgba(255, 0, 60, 1);
     }
 
     50% {
         opacity: 1;
         text-shadow:
-            0 0 4px #fff,
-            0 0 10px #ff174f,
-            0 0 20px #ff174f,
-            0 0 34px #ff003c,
-            0 0 52px #ff003c;
+            0 0 5px #fff,
+            0 0 12px #ff174f,
+            0 0 24px #ff174f,
+            0 0 40px #ff003c,
+            0 0 60px #ff003c,
+            0 0 85px rgba(255, 0, 60, 1);
     }
 }
 
+/* PULSO DE ILUMINACIÓN DEL RECTÁNGULO */
 @keyframes kmStockAura {
     0%, 100% {
-        opacity: 0.65;
-        filter: blur(14px);
+        opacity: 0.75;
+        filter: blur(17px);
         transform: scale(0.96);
     }
 
     50% {
         opacity: 1;
-        filter: blur(19px);
-        transform: scale(1.07);
+        filter: blur(23px);
+        transform: scale(1.10);
     }
 }
 
+/* ADAPTACIÓN PARA CELULARES */
 @media (max-width: 600px) {
     .km-stock-ribbon {
         font-size: 12px !important;
-        padding: 7px 12px !important;
         letter-spacing: 1.5px !important;
+        padding: 7px 12px !important;
     }
 }
 
+/* RESPETAR MOVIMIENTO REDUCIDO */
 @media (prefers-reduced-motion: reduce) {
     .km-stock-ribbon,
     .km-stock-ribbon::before {
