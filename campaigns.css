@@ -1357,72 +1357,154 @@ body:has(#checkoutModal[open]) #km73Float {
 
 
 
-/* KOREMEN V8.0 - STOCK FADE EFFECT */
 
+/* ==========================================
+   KOREMEN V8.1 - RED ENERGY STOCK
+   SIN PAREDES NI CORTES RECTANGULARES
+========================================== */
+
+/* El degradado afecta únicamente a la capa
+   de stock, nunca al fondo de la tarjeta. */
+
+.km-stock-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 8;
+    pointer-events: none;
+    border-radius: inherit;
+
+    /* Desvanecimiento orgánico hacia los bordes */
+    -webkit-mask-image: radial-gradient(
+        ellipse 72% 72% at 66% 68%,
+        #000 0%,
+        #000 28%,
+        rgba(0,0,0,.96) 48%,
+        rgba(0,0,0,.72) 66%,
+        rgba(0,0,0,.22) 84%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse 72% 72% at 66% 68%,
+        #000 0%,
+        #000 28%,
+        rgba(0,0,0,.96) 48%,
+        rgba(0,0,0,.72) 66%,
+        rgba(0,0,0,.22) 84%,
+        transparent 100%
+    );
+
+    mask-repeat: no-repeat;
+}
+
+/* Cinta roja */
 .km-stock-ribbon {
     border: none !important;
-    box-shadow: none !important;
+    outline: none !important;
 
     background: linear-gradient(
         110deg,
-        #76102d,
-        #a8173e,
-        #f52b58,
-        #ff5277,
-        #d51c50,
-        #74102c
+        #720d2c,
+        #bc1743,
+        #ff2859,
+        #ff5578,
+        #d71950,
+        #690d2b
     );
 
     background-size: 260% 100%;
 
-    -webkit-mask-image:
-        linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent),
-        linear-gradient(0deg, transparent, #000 16%, #000 84%, transparent);
-    -webkit-mask-composite: source-in;
+    box-shadow:
+        0 0 12px #ff245c99,
+        0 0 25px #ff174f66,
+        0 0 45px #ff174f30;
 
-    mask-image:
-        linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent),
-        linear-gradient(0deg, transparent, #000 16%, #000 84%, transparent);
-    mask-composite: intersect;
+    filter:
+        drop-shadow(0 0 5px #ff3159)
+        drop-shadow(0 0 13px #ff174f88);
 
-    filter: drop-shadow(0 0 8px #ff315966);
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
 
     animation:
         kmStockFlow 5s linear infinite,
-        kmStockAura 3s ease-in-out infinite;
+        kmStockAura 2.8s ease-in-out infinite;
 }
 
+/* Luz que recorre la cinta */
 .km-stock-ribbon::after {
-    opacity: .72;
-    width: 38%;
+    content: "";
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: -85%;
+    width: 42%;
+
     background: linear-gradient(
         90deg,
         transparent,
-        #ffffff88,
+        #ffffffaa,
+        #ffffff35,
         transparent
     );
-    filter: blur(2px);
-    animation: kmStockShine 3.6s ease-in-out infinite;
+
+    filter: blur(3px);
+    transform: skewX(-25deg);
+
+    animation: kmStockShine 3s ease-in-out infinite;
 }
 
+/* Iluminación dinámica */
 @keyframes kmStockAura {
     0%, 100% {
+        filter:
+            drop-shadow(0 0 5px #ff3159)
+            drop-shadow(0 0 12px #ff174f66);
         opacity: .88;
-        filter: drop-shadow(0 0 5px #ff315944);
     }
 
     50% {
+        filter:
+            drop-shadow(0 0 10px #ff3159)
+            drop-shadow(0 0 24px #ff174faa);
         opacity: 1;
-        filter: drop-shadow(0 0 12px #ff315999);
     }
 }
 
+/* Desvanecimiento específico para categorías
+   cuya cinta está en la esquina superior derecha */
+
+.category-card > .km-stock-layer {
+    -webkit-mask-image: radial-gradient(
+        ellipse 72% 72% at 66% 32%,
+        #000 0%,
+        #000 28%,
+        rgba(0,0,0,.96) 48%,
+        rgba(0,0,0,.72) 66%,
+        rgba(0,0,0,.22) 84%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse 72% 72% at 66% 32%,
+        #000 0%,
+        #000 28%,
+        rgba(0,0,0,.96) 48%,
+        rgba(0,0,0,.72) 66%,
+        rgba(0,0,0,.22) 84%,
+        transparent 100%
+    );
+}
+
+/* Movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
     .km-stock-ribbon,
     .km-stock-ribbon::after {
         animation: none !important;
     }
 }
+
 
 /* ==========================================
    KOREMEN - SIN STOCK
