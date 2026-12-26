@@ -1354,10 +1354,9 @@ body:has(#checkoutModal[open]) #km73Float {
 
 }
 
-
 /* ==========================================
-   KOREMEN V8.2 - STOCK GLOW INTENSIFIED
-   TEXTO FLOTANTE CON NEÓN ROJO INTENSO
+   KOREMEN V8.3 - INTENSE RED NEON AURA
+   TEXTO FLOTANTE + ILUMINACION AMBIENTAL
 ========================================== */
 
 .km-stock-layer {
@@ -1386,78 +1385,120 @@ body:has(#checkoutModal[open]) #km73Float {
     color: #fff !important;
     font-weight: 900 !important;
     letter-spacing: .16em !important;
-    white-space: nowrap;
+    white-space: nowrap !important;
 
+    isolation: isolate !important;
+    overflow: visible !important;
+
+    /* BRILLO DEL TEXTO */
     text-shadow:
-        0 0 3px #ffffff,
-        0 0 7px #ff3159,
-        0 0 14px #ff174f,
-        0 0 25px rgba(255, 23, 79, 1),
-        0 0 42px rgba(255, 23, 79, .95),
-        0 0 65px rgba(255, 23, 79, .75),
-        0 0 90px rgba(255, 23, 79, .45);
+        0 0 2px #fff,
+        0 0 5px #ff174f,
+        0 0 10px #ff174f,
+        0 0 20px #ff174f,
+        0 0 35px #ff003c !important;
 
-    animation: kmFloatingStockGlow 2.5s ease-in-out infinite;
+    /* LUZ ROJA QUE SIGUE LA FORMA DE LAS LETRAS */
+    filter:
+        drop-shadow(0 0 5px rgba(255, 0, 55, .95))
+        drop-shadow(0 0 12px rgba(255, 0, 55, .85))
+        drop-shadow(0 0 24px rgba(255, 0, 55, .65));
+
+    animation: kmFloatingStockGlow 2.2s ease-in-out infinite;
 }
 
-/* ELIMINAR FORMAS DECORATIVAS */
-.km-stock-ribbon::before,
+/* HALO ROJO DIFUMINADO SIN FORMAS GEOMETRICAS */
+.km-stock-ribbon::before {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+
+    inset: -20px -35px !important;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 0, 55, .75) 0%,
+        rgba(255, 0, 55, .48) 28%,
+        rgba(255, 0, 55, .22) 55%,
+        rgba(255, 0, 55, .08) 70%,
+        transparent 82%
+    ) !important;
+
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+
+    filter: blur(13px) !important;
+    opacity: .9;
+
+    animation: kmRedAuraPulse 2.2s ease-in-out infinite;
+}
+
+/* SIN ELEMENTOS DECORATIVOS ADICIONALES */
 .km-stock-ribbon::after {
     content: none !important;
     display: none !important;
-    background: none !important;
-    border: none !important;
-    box-shadow: none !important;
 }
 
-/* BRILLO ADICIONAL PARA SPAN INTERNO */
-.km-stock-ribbon span {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    color: #fff !important;
-
-    text-shadow:
-        0 0 5px #ffffff,
-        0 0 12px #ff3159,
-        0 0 22px #ff174f,
-        0 0 38px rgba(255, 23, 79, 1),
-        0 0 60px rgba(255, 23, 79, .8);
-
-    animation: kmFloatingStockGlow 2.5s ease-in-out infinite;
-}
-
-/* ANIMACIÓN DE ILUMINACIÓN NEÓN */
+/* ANIMACION DEL NEON */
 @keyframes kmFloatingStockGlow {
     0%, 100% {
-        opacity: .9;
-
+        opacity: .92;
         text-shadow:
-            0 0 3px #fff,
-            0 0 8px #ff3159,
-            0 0 16px #ff174f,
-            0 0 30px rgba(255, 23, 79, .95),
-            0 0 50px rgba(255, 23, 79, .75),
-            0 0 70px rgba(255, 23, 79, .45);
+            0 0 2px #fff,
+            0 0 5px #ff174f,
+            0 0 10px #ff174f,
+            0 0 20px #ff174f,
+            0 0 35px #ff003c;
+        filter:
+            drop-shadow(0 0 5px rgba(255, 0, 55, .9))
+            drop-shadow(0 0 12px rgba(255, 0, 55, .8))
+            drop-shadow(0 0 24px rgba(255, 0, 55, .6));
     }
 
     50% {
         opacity: 1;
-
         text-shadow:
-            0 0 5px #fff,
-            0 0 12px #ff3159,
-            0 0 24px #ff174f,
-            0 0 42px rgba(255, 23, 79, 1),
-            0 0 65px rgba(255, 23, 79, .9),
-            0 0 95px rgba(255, 23, 79, .65);
+            0 0 3px #fff,
+            0 0 8px #ff3159,
+            0 0 16px #ff174f,
+            0 0 30px #ff003c,
+            0 0 48px #ff003c;
+        filter:
+            drop-shadow(0 0 8px rgba(255, 0, 55, 1))
+            drop-shadow(0 0 18px rgba(255, 0, 55, .95))
+            drop-shadow(0 0 32px rgba(255, 0, 55, .8));
+    }
+}
+
+/* ANIMACION DEL HALO AMBIENTAL */
+@keyframes kmRedAuraPulse {
+    0%, 100% {
+        opacity: .75;
+        transform: scale(.92);
+        filter: blur(13px);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.12);
+        filter: blur(18px);
+    }
+}
+
+/* MOVIL */
+@media (max-width: 600px) {
+    .km-stock-ribbon {
+        letter-spacing: .12em !important;
     }
 }
 
 /* MOVIMIENTO REDUCIDO */
 @media (prefers-reduced-motion: reduce) {
     .km-stock-ribbon,
-    .km-stock-ribbon span {
+    .km-stock-ribbon::before {
         animation: none !important;
     }
 }
