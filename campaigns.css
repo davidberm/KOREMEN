@@ -1355,7 +1355,7 @@ body:has(#checkoutModal[open]) #km73Float {
 }
 
 /* ==========================================
-   KOREMEN V8.5 - RED NEON DIFFUSED STOCK
+   KOREMEN V8.6 - COMPACT RED NEON STOCK
 ========================================== */
 
 .km-stock-layer {
@@ -1368,11 +1368,9 @@ body:has(#checkoutModal[open]) #km73Float {
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-    mask: none !important;
-    -webkit-mask: none !important;
 }
 
-/* TEXTO SIN STOCK EN DIAGONAL */
+/* SIN STOCK - TAMAÑO COMPACTO Y DIAGONAL */
 .km-stock-ribbon {
     position: absolute !important;
     top: 20px !important;
@@ -1384,15 +1382,15 @@ body:has(#checkoutModal[open]) #km73Float {
     align-items: center !important;
     justify-content: center !important;
 
-    width: max-content !important;
+    width: auto !important;
     height: auto !important;
-    padding: 8px 15px !important;
+    padding: 3px 7px !important;
 
     color: #fff !important;
-    font-size: 17px !important;
-    font-weight: 900 !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
     letter-spacing: 2px !important;
-    line-height: 1 !important;
+    line-height: 1.1 !important;
 
     transform: rotate(45deg) !important;
     transform-origin: center !important;
@@ -1404,101 +1402,93 @@ body:has(#checkoutModal[open]) #km73Float {
 
     text-shadow:
         0 0 3px #fff,
-        0 0 8px #ff003c,
-        0 0 16px #ff003c,
-        0 0 28px #ff003c,
-        0 0 45px #ff003c,
-        0 0 65px rgba(255, 0, 60, 1) !important;
+        0 0 7px #ff003c,
+        0 0 14px #ff003c,
+        0 0 25px #ff003c,
+        0 0 40px rgba(255, 0, 60, 1) !important;
 
     isolation: isolate !important;
     overflow: visible !important;
 
-    animation: kmStockTextPulse 2s ease-in-out infinite;
+    animation: kmStockTextPulse 2.2s ease-in-out infinite;
 }
 
-/* RECTÁNGULO DE ILUMINACIÓN ROJA DIFUMINADA */
+/* RECTÁNGULO PEQUEÑO CON LUZ ROJA DIFUMINADA */
 .km-stock-ribbon::before {
     content: "" !important;
     position: absolute !important;
     z-index: -1 !important;
+    inset: -3px -7px !important;
 
-    inset: -8px -16px !important;
-
-    background: rgba(255, 0, 45, 0.42) !important;
-
+    background: rgba(255, 0, 50, 0.35) !important;
     border: none !important;
     outline: none !important;
-    border-radius: 3px !important;
+    border-radius: 2px !important;
 
-    filter: blur(19px) !important;
+    filter: blur(10px) !important;
 
     box-shadow:
-        0 0 18px 10px rgba(255, 0, 45, 0.85),
-        0 0 35px 20px rgba(255, 0, 45, 0.70),
-        0 0 55px 30px rgba(255, 0, 45, 0.48),
-        0 0 85px 40px rgba(255, 0, 45, 0.25) !important;
+        0 0 10px 5px rgba(255, 0, 50, 0.75),
+        0 0 22px 9px rgba(255, 0, 50, 0.55),
+        0 0 35px 14px rgba(255, 0, 50, 0.3) !important;
 
-    opacity: 0.95;
-
-    animation: kmStockAura 2s ease-in-out infinite;
+    opacity: 0.9;
+    animation: kmStockAura 2.2s ease-in-out infinite;
 }
 
-/* SIN CONTORNOS NI FORMAS ADICIONALES */
 .km-stock-ribbon::after {
     content: none !important;
     display: none !important;
 }
 
-/* PULSO DE LUZ DEL TEXTO */
+/* BRILLO DEL TEXTO */
 @keyframes kmStockTextPulse {
     0%, 100% {
         opacity: 0.9;
         text-shadow:
             0 0 3px #fff,
-            0 0 8px #ff003c,
-            0 0 16px #ff003c,
-            0 0 28px #ff003c,
-            0 0 45px #ff003c,
-            0 0 65px rgba(255, 0, 60, 1);
+            0 0 7px #ff003c,
+            0 0 14px #ff003c,
+            0 0 25px #ff003c,
+            0 0 40px rgba(255, 0, 60, 1);
     }
 
     50% {
         opacity: 1;
         text-shadow:
-            0 0 5px #fff,
-            0 0 12px #ff174f,
-            0 0 24px #ff174f,
-            0 0 40px #ff003c,
-            0 0 60px #ff003c,
-            0 0 85px rgba(255, 0, 60, 1);
+            0 0 4px #fff,
+            0 0 10px #ff174f,
+            0 0 20px #ff174f,
+            0 0 32px #ff003c,
+            0 0 50px #ff003c;
     }
 }
 
-/* PULSO DE ILUMINACIÓN DEL RECTÁNGULO */
+/* BRILLO DEL RECTÁNGULO */
 @keyframes kmStockAura {
     0%, 100% {
         opacity: 0.75;
-        filter: blur(17px);
-        transform: scale(0.96);
+        filter: blur(9px);
+        transform: scale(0.98);
     }
 
     50% {
         opacity: 1;
-        filter: blur(23px);
-        transform: scale(1.10);
+        filter: blur(13px);
+        transform: scale(1.04);
     }
 }
 
-/* ADAPTACIÓN PARA CELULARES */
+/* MÓVIL */
 @media (max-width: 600px) {
     .km-stock-ribbon {
         font-size: 12px !important;
         letter-spacing: 1.5px !important;
-        padding: 7px 12px !important;
+        padding: 2px 5px !important;
     }
 }
 
-/* RESPETAR MOVIMIENTO REDUCIDO */
+/* MOVIMIENTO REDUCIDO */
 @media (prefers-reduced-motion: reduce) {
     .km-stock-ribbon,
     .km-stock-ribbon::before {
