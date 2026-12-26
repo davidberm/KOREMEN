@@ -1423,3 +1423,47 @@ body:has(#checkoutModal[open]) #km73Float {
         animation: none !important;
     }
 }
+
+/* ==========================================
+   KOREMEN - SIN STOCK
+   CINTA ROJA CON BORDES DIFUMINADOS
+========================================== */
+
+.km-stock-ribbon,
+.km-stock-layer .km-stock-ribbon,
+.category-card .km-stock-ribbon {
+
+    /* Eliminar líneas y bordes duros */
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    outline: none !important;
+
+    /* Desvanecer progresivamente ambos extremos */
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0,0,0,0.18) 9%,
+        rgba(0,0,0,0.75) 19%,
+        #000 29%,
+        #000 71%,
+        rgba(0,0,0,0.75) 81%,
+        rgba(0,0,0,0.18) 91%,
+        transparent 100%
+    ) !important;
+
+    mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0,0,0,0.18) 9%,
+        rgba(0,0,0,0.75) 19%,
+        #000 29%,
+        #000 71%,
+        rgba(0,0,0,0.75) 81%,
+        rgba(0,0,0,0.18) 91%,
+        transparent 100%
+    ) !important;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
