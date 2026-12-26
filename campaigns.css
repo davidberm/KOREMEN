@@ -1447,3 +1447,140 @@ body:has(#checkoutModal[open]) #km73Float {
 }
 
 
+/* KOREMEN - SIN STOCK | RED DIFFUSED NEON */
+
+.km-stock-layer {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 8 !important;
+    pointer-events: none !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+
+.km-stock-ribbon {
+    position: absolute !important;
+    top: 17px !important;
+    right: 14px !important;
+    left: auto !important;
+    bottom: auto !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    height: auto !important;
+    padding: 9px 16px !important;
+
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px !important;
+    line-height: 1 !important;
+
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+
+    text-shadow:
+        0 0 3px #ffffff,
+        0 0 7px #ff003c,
+        0 0 14px #ff003c,
+        0 0 25px #ff003c,
+        0 0 42px rgba(255, 0, 60, 1);
+
+    isolation: isolate !important;
+    overflow: visible !important;
+
+    animation: kmStockTextPulse 2.4s ease-in-out infinite;
+}
+
+/* RECTÁNGULO DE LUZ DIFUMINADA */
+.km-stock-ribbon::before {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+
+    inset: -7px -12px !important;
+
+    background: rgba(255, 0, 55, 0.28) !important;
+
+    border: none !important;
+    outline: none !important;
+    border-radius: 4px !important;
+
+    filter: blur(14px) !important;
+
+    box-shadow:
+        0 0 15px 8px rgba(255, 0, 55, 0.55),
+        0 0 30px 15px rgba(255, 0, 55, 0.38),
+        0 0 48px 22px rgba(255, 0, 55, 0.20) !important;
+
+    opacity: 0.85;
+    animation: kmStockAura 2.4s ease-in-out infinite;
+}
+
+/* ELIMINAR CUALQUIER FORMA ANTERIOR */
+.km-stock-ribbon::after {
+    content: none !important;
+    display: none !important;
+}
+
+@keyframes kmStockTextPulse {
+    0%, 100% {
+        opacity: 0.88;
+        text-shadow:
+            0 0 3px #fff,
+            0 0 7px #ff003c,
+            0 0 14px #ff003c,
+            0 0 25px #ff003c,
+            0 0 42px rgba(255, 0, 60, 1);
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow:
+            0 0 4px #fff,
+            0 0 10px #ff174f,
+            0 0 20px #ff174f,
+            0 0 34px #ff003c,
+            0 0 52px #ff003c;
+    }
+}
+
+@keyframes kmStockAura {
+    0%, 100% {
+        opacity: 0.65;
+        filter: blur(14px);
+        transform: scale(0.96);
+    }
+
+    50% {
+        opacity: 1;
+        filter: blur(19px);
+        transform: scale(1.07);
+    }
+}
+
+@media (max-width: 600px) {
+    .km-stock-ribbon {
+        font-size: 12px !important;
+        padding: 7px 12px !important;
+        letter-spacing: 1.5px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-stock-ribbon,
+    .km-stock-ribbon::before {
+        animation: none !important;
+    }
+}
