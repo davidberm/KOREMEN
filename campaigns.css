@@ -1355,10 +1355,9 @@ body:has(#checkoutModal[open]) #km73Float {
 }
 
 
-
 /* ==========================================
-   KOREMEN V8.2 - STOCK GLOW
-   TEXTO FLOTANTE SIN FORMAS GEOMETRICAS
+   KOREMEN V8.2 - STOCK GLOW INTENSIFIED
+   TEXTO FLOTANTE CON NEÓN ROJO INTENSO
 ========================================== */
 
 .km-stock-layer {
@@ -1372,6 +1371,7 @@ body:has(#checkoutModal[open]) #km73Float {
     overflow: visible !important;
 }
 
+/* TEXTO SIN STOCK */
 .km-stock-ribbon {
     background: transparent !important;
     background-image: none !important;
@@ -1389,15 +1389,18 @@ body:has(#checkoutModal[open]) #km73Float {
     white-space: nowrap;
 
     text-shadow:
-        0 0 4px #ff3159,
-        0 0 10px #ff174f,
-        0 0 22px #ff174fbb,
-        0 0 38px #ff174f66;
+        0 0 3px #ffffff,
+        0 0 7px #ff3159,
+        0 0 14px #ff174f,
+        0 0 25px rgba(255, 23, 79, 1),
+        0 0 42px rgba(255, 23, 79, .95),
+        0 0 65px rgba(255, 23, 79, .75),
+        0 0 90px rgba(255, 23, 79, .45);
 
     animation: kmFloatingStockGlow 2.5s ease-in-out infinite;
 }
 
-/* Eliminar absolutamente las formas decorativas */
+/* ELIMINAR FORMAS DECORATIVAS */
 .km-stock-ribbon::before,
 .km-stock-ribbon::after {
     content: none !important;
@@ -1407,33 +1410,54 @@ body:has(#checkoutModal[open]) #km73Float {
     box-shadow: none !important;
 }
 
-/* Si el texto tiene un span interno */
+/* BRILLO ADICIONAL PARA SPAN INTERNO */
 .km-stock-ribbon span {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     color: #fff !important;
+
     text-shadow:
-        0 0 5px #ff3159,
-        0 0 14px #ff174f,
-        0 0 28px #ff174f99;
+        0 0 5px #ffffff,
+        0 0 12px #ff3159,
+        0 0 22px #ff174f,
+        0 0 38px rgba(255, 23, 79, 1),
+        0 0 60px rgba(255, 23, 79, .8);
+
+    animation: kmFloatingStockGlow 2.5s ease-in-out infinite;
 }
 
+/* ANIMACIÓN DE ILUMINACIÓN NEÓN */
 @keyframes kmFloatingStockGlow {
     0%, 100% {
-        opacity: .85;
+        opacity: .9;
+
         text-shadow:
-            0 0 4px #ff3159,
-            0 0 10px #ff174f,
-            0 0 22px #ff174f99;
+            0 0 3px #fff,
+            0 0 8px #ff3159,
+            0 0 16px #ff174f,
+            0 0 30px rgba(255, 23, 79, .95),
+            0 0 50px rgba(255, 23, 79, .75),
+            0 0 70px rgba(255, 23, 79, .45);
     }
 
     50% {
         opacity: 1;
+
         text-shadow:
-            0 0 7px #ff3159,
-            0 0 17px #ff174f,
-            0 0 34px #ff174fcc,
-            0 0 48px #ff174f66;
+            0 0 5px #fff,
+            0 0 12px #ff3159,
+            0 0 24px #ff174f,
+            0 0 42px rgba(255, 23, 79, 1),
+            0 0 65px rgba(255, 23, 79, .9),
+            0 0 95px rgba(255, 23, 79, .65);
+    }
+}
+
+/* MOVIMIENTO REDUCIDO */
+@media (prefers-reduced-motion: reduce) {
+    .km-stock-ribbon,
+    .km-stock-ribbon span {
+        animation: none !important;
     }
 }
