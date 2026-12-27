@@ -347,12 +347,21 @@ export async function handleAdmin(request, env) {
                 }),
 
                 database(env, "km_orders", {
-                    select: "order_code,status,total,created_at,province,city,tracking_number",
+                    select: "id,order_code,customer_name,customer_document,customer_email,customer_phone,country,origin_city,province,city,address,address_reference,shipping_company,tracking_number,currency,subtotal,discount,coupon_code,free_shipping,shipping_cost,total,status,stock_reserved,coupon_reserved,reservation_expires_at,created_at,updated_at,paid_at,shipped_at,delivered_at,cancelled_at,customer_sector",
                     order: "created_at.desc",
                     limit: "100"
                 })
 
             ]);
+
+            const orderItems = orders.length
+                ? await database(env, "km_order_items", {
+                    select: "order_id,product_id,product_name,product_content,unit_price,quantity,total,created_at",
+                    order: "created_at.asc",
+                    order_id: `in.(${orders.map(order => order.id).join(",")})`,
+                    limit: "1000"
+                })
+                : [];
 
             return json({
                 success: true,
@@ -362,6 +371,7 @@ export async function handleAdmin(request, env) {
                 coupons,
                 settings: settings[0] || {},
                 orders,
+                order_items: orderItems,
                 shipping_rates: await database(env, "km_shipping_rates", {
                     select: "country,province,city,shipping_company,shipping_cost,estimated_days_min,estimated_days_max,active",
                     country: "eq.EC",
