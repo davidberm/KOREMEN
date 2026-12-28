@@ -2845,6 +2845,8 @@ async function kmCalculateDelivery() {
 
     const form = $('shippingForm');
 
+    if (!form.reportValidity()) return;
+
     const province = form.elements.province.value.trim();
 
     const city = form.elements.city.value.trim();
@@ -3092,59 +3094,6 @@ $('shippingForm').addEventListener(
 );
 
 
-$('checkout').addEventListener(
-
-    "click",
-
-    async () => {
-
-        if (!$('checkoutModal').open) return;
-
-        kmResetDelivery();
-
-        try {
-
-            const response = await fetch(
-
-                "/api/orders/config",
-
-                { cache: "no-store" }
-
-            );
-
-            const config = await response.json();
-
-            if (
-
-                response.ok &&
-
-                config.success &&
-
-                $('checkoutModal').open
-
-            ) {
-
-                $('shippingForm').elements.origin.value =
-
-                    config.dispatch_city ||
-
-                    "Por confirmar";
-
-            }
-
-        } catch {
-
-            $('shippingForm').elements.origin.value =
-
-                "Por confirmar";
-
-        }
-
-    }
-
-);
-
-
 $('checkoutModal').addEventListener(
 
     "close",
@@ -3305,19 +3254,9 @@ function summaryFile() {
 
         'Correo: ' + s.email,
 
-        'Origen: ' + s.origin,
+        'Destino: ' + s.province + ', ' + s.city,
 
-        'Destino: ' +
-
-            s.province + ', ' +
-
-            s.city + ', ' +
-
-            s.sector,
-
-        'Domicilio: ' + s.address,
-
-        'Referencia: ' + s.reference
+        'Domicilio: ' + s.address
 
     ].join('\n');
 
