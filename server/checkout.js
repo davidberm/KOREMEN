@@ -482,18 +482,16 @@ const netCents = subtotalCents - discountCents;
         );
 
 
-        /* KOREMEN SHIPPING V7.7 */
+        /* ENVIO: TARIFA FIJA KOREMEN */
+        const shippingCents = shippingFree ? 0 : 500;
 
-        let shippingCents = shippingFree ? 0 : null;
-
-        let shippingStatus = shippingFree
+        const shippingStatus = shippingFree
             ? "FREE"
-            : "PENDING_QUOTE";
+            : "QUOTED";
 
-        let estimatedDays = null;
+        const estimatedDays = null;
 
         if (body.destination != null) {
-
             const province = String(
                 body.destination.province ?? ""
             ).trim();
@@ -509,85 +507,12 @@ const netCents = subtotalCents - discountCents;
                 !validLocation.test(province) ||
                 !validLocation.test(city)
             ) {
-
                 return reply({
-
                     success: false,
-
                     error: "Destino invalido"
-
                 }, 400);
-
             }
-
-            const params = new URLSearchParams({
-
-                select:
-                    "shipping_cost,estimated_days_min,estimated_days_max",
-
-                country: "eq.EC",
-
-                active: "eq.true",
-
-                shipping_company: "eq.Servientrega",
-
-                province: "ilike." + province,
-
-                city: "ilike." + city,
-
-                limit: "2"
-
-            });
-
-            const rates = await database(
-
-                env,
-
-                "km_shipping_rates?" + params.toString()
-
-            );
-
-            if (rates.length === 1) {
-
-                const rate = rates[0];
-
-                const amount = Math.round(
-                    Number(rate.shipping_cost) * 100
-                );
-
-                if (
-                    !Number.isSafeInteger(amount) ||
-                    amount < 0
-                ) {
-
-                    throw Error("INVALID_SHIPPING_RATE");
-
-                }
-
-                if (!shippingFree) {
-
-                    shippingCents = amount;
-
-                    shippingStatus = "QUOTED";
-
-                }
-
-                estimatedDays = {
-
-                    min: rate.estimated_days_min,
-
-                    max: rate.estimated_days_max
-
-                };
-
-            } else if (!shippingFree) {
-
-                shippingStatus = "PENDING_QUOTE";
-
-            }
-
         }
-
         /* RESPUESTA FINAL */
 
         return reply({
