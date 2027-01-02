@@ -2265,25 +2265,26 @@ async function refreshCartQuote() {
 
             shippingBox.classList.remove('is-free');
 
+            const shippingCost = Number(result.shipping_cost ?? 5);
+
             $('kmShippingMessage').textContent =
 
-                "Te faltan " +
-
+                "Envio fijo de " + money(shippingCost) +
+                ". Te faltan " +
                 money(result.free_shipping_remaining) +
-
-                " para obtener envío gratis.";
+                " para obtener envio gratis.";
 
             $('kmShippingCost').textContent =
 
-                "Por cotizar";
+                money(shippingCost);
 
             $('kmFinalLabel').textContent =
 
-                "Total sin envío";
+                "Total";
 
             $('kmFinalTotal').textContent =
 
-                money(result.amount_before_shipping);
+                money(result.total);
 
         }
 
