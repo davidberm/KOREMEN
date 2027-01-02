@@ -501,7 +501,7 @@ const netCents = subtotalCents - discountCents;
             ).trim();
 
             const validLocation =
-                /^[\p{L}\p{M}\d .'-]{2,100}$/u;
+                /^[\p{L}\p{M}\p{N}\p{P}\p{Zs}]{2,100}$/u;
 
             if (
                 !validLocation.test(province) ||
